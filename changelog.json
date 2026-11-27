@@ -2,6 +2,34 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.1.0",
+      "tag": "v0.1.0",
+      "date": "2026-11-28",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "totclash",
+              "scope": "core",
+              "text": "Start a fresh TotClash release line based on upstream FlClash v0.9.5"
+            },
+            {
+              "id": "totclash",
+              "scope": "ui",
+              "text": "Add the network acceleration page with remembered selection and transparent gradient logo"
+            },
+            {
+              "id": "totclash",
+              "scope": "ui",
+              "text": "Rebuild the title bar and content canvas, show SVG country flags, and put acceleration second in the sidebar"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.9.5",
       "tag": "v0.9.5",
       "date": "2026-11-26",

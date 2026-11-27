@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.0 (2026-11-28)
+
+**Features**
+
+- **core** Start a fresh TotClash release line based on upstream FlClash v0.9.5
+- **ui** Add the network acceleration page with remembered selection and a transparent gradient logo
+- **ui** Rebuild the title bar and content canvas, show SVG country flags, and put network acceleration second in the sidebar
+
 ## v0.9.5 (2026-11-26)
 
 **Features**
