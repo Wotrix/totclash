@@ -1,0 +1,12 @@
+{
+  "_note": "改成你自己的 GitHub 仓库后重新运行 python tool/rebrand.py 即可全量同步标识。",
+  "display_name": "TotClash",
+  "lower_name": "totclash",
+  "dart_package": "tot_clash",
+  "app_id": "com.totclash.app",
+  "repository": "Wotrix/totclash",
+  "github_owner": "Wotrix",
+  "publisher": "totclash",
+  "email": "Wotrix@users.noreply.github.com",
+  "windows_app_id": "6D3E8A41-9F27-4C6B-8D15-3A7C2E5B0F94"
+}

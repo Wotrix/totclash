@@ -1,0 +1,6 @@
+id=totclash_mitm_ca
+name=TotClash MITM CA
+version=1
+versionCode=1
+author=TotClash
+description=Adds TotClash's MITM certificate to the system's trusted CAs.

@@ -1,0 +1,8 @@
+script_template: inno_setup.iss
+app_id: 6D3E8A41-9F27-4C6B-8D15-3A7C2E5B0F94
+app_name: TotClash
+publisher: totclash
+publisher_url: https://github.com/chen08209/FlClash
+display_name: TotClash
+executable_name: TotClash.exe
+setup_icon_file: windows\runner\resources\app_icon.ico

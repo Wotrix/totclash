@@ -1,0 +1,2 @@
+a05d6685f9da0d1e9b75facc28fe083270b3f6c9263a3e5a8e97afd32fe0210b  TotClash-0.9.5+2026110401-windows-x64-debug.zip
+b15bc4c789550431d7cfa1a097747fc92b5618ed81d82dda809c2433c85bb2bd  TotClash-0.9.5+2026110401-windows-x64-release.zip
