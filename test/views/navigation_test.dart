@@ -40,9 +40,9 @@ void main() {
     for (final capturing in [false, true]) {
       expect(labelsFor(NavigationItemMode.desktop, capturing: capturing), [
         PageLabel.dashboard,
+        PageLabel.networkAcceleration,
         PageLabel.proxies,
         PageLabel.requests,
-        PageLabel.networkAcceleration,
         PageLabel.profiles,
         PageLabel.tools,
       ]);
@@ -63,8 +63,8 @@ void main() {
       'is captured', () {
     expect(labelsFor(NavigationItemMode.mobile), [
       PageLabel.dashboard,
-      PageLabel.proxies,
       PageLabel.networkAcceleration,
+      PageLabel.proxies,
       PageLabel.profiles,
       PageLabel.tools,
     ]);
@@ -75,9 +75,9 @@ void main() {
 
     expect(labelsFor(NavigationItemMode.mobile, capturing: true), [
       PageLabel.dashboard,
+      PageLabel.networkAcceleration,
       PageLabel.proxies,
       PageLabel.requests,
-      PageLabel.networkAcceleration,
       PageLabel.profiles,
       PageLabel.tools,
     ]);

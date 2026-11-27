@@ -11,3 +11,4 @@ export 'qr_code.dart';
 export 'scaffold/scaffold.dart';
 export 'setting_text_card.dart';
 export 'brand_icon.dart';
+export 'country_flag.dart';

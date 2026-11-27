@@ -11,6 +11,7 @@ import 'package:tot_clash/providers/outbound_ip.dart';
 import 'package:tot_clash/providers/providers.dart';
 import 'package:tot_clash/providers/routed_probe.dart';
 import 'package:tot_clash/ui/icons/icons.dart';
+import 'package:tot_clash/ui/ui.dart';
 import 'package:tot_clash/views/dashboard/layout.dart';
 import 'package:tot_clash/views/dashboard/style.dart';
 import 'package:tot_clash/widgets/widgets.dart';
@@ -19,7 +20,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/shapes/shapes.dart';
 
 import 'card.dart';
-import 'package:prism_ui/prism_ui.dart';
 
 const _builtinOutbounds = {'DIRECT', 'REJECT', 'REJECT-DROP', 'PASS'};
 
@@ -567,15 +567,10 @@ class _CountryBadgeState extends State<_CountryBadge>
                       size: size * 0.42,
                       color: foreground,
                     )
-                  : Text(
-                      code.toUpperCase(),
-                      maxLines: 1,
-                      style: AppTextStyle.footnote
-                          .of(context, emphasized: true)
-                          .copyWith(
-                            color: foreground,
-                            letterSpacing: 0.04 * AppTextStyle.footnote.size,
-                          ),
+                  : CountryFlag(
+                      code: code,
+                      width: size * 0.62,
+                      height: size * 0.46,
                     ),
             ),
           ),

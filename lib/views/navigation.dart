@@ -20,6 +20,11 @@ class Navigation implements NavigationPort {
         builder: (_) => const DashboardView(),
       ),
       NavigationItem(
+        glyph: AppGlyphs.bolt,
+        label: PageLabel.networkAcceleration,
+        builder: (_) => const NetworkAccelerationView(),
+      ),
+      NavigationItem(
         glyph: AppGlyphs.proxies,
         label: PageLabel.proxies,
         builder: (_) => const ProxiesView(),
@@ -34,11 +39,6 @@ class Navigation implements NavigationPort {
         modes: capturing
             ? [NavigationItemMode.desktop, NavigationItemMode.mobile]
             : [NavigationItemMode.desktop, NavigationItemMode.moreFull],
-      ),
-      NavigationItem(
-        glyph: AppGlyphs.bolt,
-        label: PageLabel.networkAcceleration,
-        builder: (_) => const NetworkAccelerationView(),
       ),
       NavigationItem(
         glyph: AppGlyphs.profiles,

@@ -8,6 +8,7 @@ import 'package:tot_clash/providers/providers.dart';
 import 'package:tot_clash/providers/routed_probe.dart';
 import 'package:tot_clash/providers/service_status.dart';
 import 'package:tot_clash/ui/icons/icons.dart';
+import 'package:tot_clash/ui/ui.dart';
 import 'package:tot_clash/views/dashboard/layout.dart';
 import 'package:tot_clash/views/dashboard/style.dart';
 import 'package:tot_clash/widgets/widgets.dart';
@@ -470,9 +471,11 @@ class _OutboundIpLine extends StatelessWidget {
       spacing: 4,
       children: [
         if (flag != null)
-          Text(
-            flag.countryFlagEmoji,
-            style: style?.copyWith(fontFamily: FontFamily.twEmoji.value),
+          CountryFlag(
+            code: flag,
+            width: 18,
+            height: 13,
+            style: style,
           ),
         if (address != null)
           Flexible(
