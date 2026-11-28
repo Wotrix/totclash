@@ -1,2 +1,2 @@
 a65c2f3aa847003ef133dd607d0fe7b9c117ed34a1f6dbb1ae52c8d77eda92de  TotClash-0.1.0-windows-x64-release.zip
-93a2bb761054b40085e4a6a8449d043154111987d16a09eaad0c01ecde9e437d  TotClash-0.1.0-android-arm64.apk
+f4bb6dbaee0d8b9b08b8715350a4bfbb025810ea9d600fdf6b19c02c17042c57  TotClash-0.1.0-android-arm64.apk
