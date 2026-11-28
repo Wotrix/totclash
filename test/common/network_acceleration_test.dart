@@ -2,15 +2,19 @@ import 'package:tot_clash/common/network_acceleration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('hosts mode writes one rule per unique domain with the chosen target', () {
-    final rules = accelerationRules(
-      ['steam.store', 'steam.community', 'epic.store'],
-      target: '节点组',
-    );
-    expect(rules, contains('DOMAIN-SUFFIX,store.steampowered.com,节点组'));
-    expect(rules, contains('DOMAIN-SUFFIX,epicgames.com,节点组'));
-    expect(rules.length, 4);
-  });
+  test(
+    'hosts mode writes one rule per unique domain with the chosen target',
+    () {
+      final rules = accelerationRules([
+        'steam.store',
+        'steam.community',
+        'epic.store',
+      ], target: '节点组');
+      expect(rules, contains('DOMAIN-SUFFIX,store.steampowered.com,节点组'));
+      expect(rules, contains('DOMAIN-SUFFIX,epicgames.com,节点组'));
+      expect(rules.length, 4);
+    },
+  );
 
   test('a rule only takes over the rows that are on', () {
     final steam = accelerationPresetById('steam')!;
@@ -33,10 +37,9 @@ void main() {
   });
 
   test('pac mode takes over the whole app, one rule per executable', () {
-    final rules = accelerationRules(
-      ['steam.store'],
-      mode: AccelerationMode.pac,
-    );
+    final rules = accelerationRules([
+      'steam.store',
+    ], mode: AccelerationMode.pac);
     expect(rules, contains('PROCESS-NAME,steam.exe,PROXY'));
     expect(rules, contains('PROCESS-NAME,steamwebhelper.exe,PROXY'));
     expect(rules.every((rule) => rule.startsWith('PROCESS-NAME,')), isTrue);
@@ -82,7 +85,11 @@ void main() {
       expect(preset.isLeaf, preset.services.length == 1, reason: preset.id);
       for (final service in preset.services) {
         expect(service.domains, isNotEmpty, reason: service.id);
-        expect(service.probeAddress, startsWith('https://'), reason: service.id);
+        expect(
+          service.probeAddress,
+          startsWith('https://'),
+          reason: service.id,
+        );
       }
     }
     expect(

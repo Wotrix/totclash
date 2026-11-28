@@ -238,12 +238,7 @@ class _SettingToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          child: Text(
-            label,
-            style: AppTextStyle.callout.of(context),
-          ),
-        ),
+        Expanded(child: Text(label, style: AppTextStyle.callout.of(context))),
         Switch(value: value, onChanged: onChanged),
       ],
     );

@@ -70,13 +70,15 @@ class ProxyCard extends ConsumerWidget {
     );
     if (countryCode == null) {
       return SizedBox(
-        height: measure.textHeight(AppTextStyle.subheadline) *
+        height:
+            measure.textHeight(AppTextStyle.subheadline) *
             (type == ProxyCardType.compact ? 1 : 2),
         child: name,
       );
     }
     return SizedBox(
-      height: measure.textHeight(AppTextStyle.subheadline) *
+      height:
+          measure.textHeight(AppTextStyle.subheadline) *
           (type == ProxyCardType.compact ? 1 : 2),
       child: Row(
         spacing: 6,

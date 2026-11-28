@@ -4,8 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('merge lowercases patch keys and merges maps deeply', () {
     final result = applyConfigMerge(
-      {'tun': {'enable': false, 'mtu': 1500}},
-      {'TUN': {'enable': true}},
+      {
+        'tun': {'enable': false, 'mtu': 1500},
+      },
+      {
+        'TUN': {'enable': true},
+      },
     );
     expect(result['tun'], {'enable': true, 'mtu': 1500});
   });
@@ -15,12 +19,17 @@ void main() {
       {
         'dns': {
           'nameserver': ['9.9.9.9'],
-          'fallback-filter': {'geoip': true, 'domain': ['old.example']},
+          'fallback-filter': {
+            'geoip': true,
+            'domain': ['old.example'],
+          },
         },
         'hosts': {'old.example': '192.0.2.1'},
       },
       {
-        'dns': {'fallback-filter': {'geoip': false}},
+        'dns': {
+          'fallback-filter': {'geoip': false},
+        },
         'hosts': {'new.example': '192.0.2.2'},
       },
     );
@@ -32,8 +41,14 @@ void main() {
 
   test('lists and scalars replace the profile value', () {
     final result = applyConfigMerge(
-      {'rules': ['a'], 'mode': 'rule'},
-      {'rules': ['b'], 'mode': 'direct'},
+      {
+        'rules': ['a'],
+        'mode': 'rule',
+      },
+      {
+        'rules': ['b'],
+        'mode': 'direct',
+      },
     );
     expect(result['rules'], ['b']);
     expect(result['mode'], 'direct');

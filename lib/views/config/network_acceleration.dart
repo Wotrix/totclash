@@ -42,8 +42,9 @@ typedef _AccelerationPrefsData = ({
 class _AccelerationPrefs {
   const _AccelerationPrefs();
 
-  Future<File> get _file async =>
-      File('${await appPath.homeDirPath}${Platform.pathSeparator}acceleration_prefs.json');
+  Future<File> get _file async => File(
+    '${await appPath.homeDirPath}${Platform.pathSeparator}acceleration_prefs.json',
+  );
 
   Future<_AccelerationPrefsData> read() async {
     try {
@@ -161,8 +162,7 @@ class _NetworkAccelerationViewState
     for (final preset in _presets) ...preset.services,
   ];
 
-  bool get _running =>
-      _appliedAt != null && !_dirty && _coreConnected;
+  bool get _running => _appliedAt != null && !_dirty && _coreConnected;
 
   bool get _dirty {
     final applied = _applied;
@@ -213,9 +213,11 @@ class _NetworkAccelerationViewState
                 )
                 .map((preset) => preset.id),
           );
-        _log(state.enabledIds.isEmpty
-            ? '已读取加速配置，当前没有启用的服务'
-            : '已读取加速配置：${state.enabledIds.length} 项服务，目标组 ${state.target}');
+        _log(
+          state.enabledIds.isEmpty
+              ? '已读取加速配置，当前没有启用的服务'
+              : '已读取加速配置：${state.enabledIds.length} 项服务，目标组 ${state.target}',
+        );
       });
       _syncTicker();
       if (_autoStart && state.enabledIds.isNotEmpty && !mounted) return;
@@ -254,14 +256,12 @@ class _NetworkAccelerationViewState
       _target.trim().isEmpty ? defaultAccelerationTarget : _target.trim();
   void _persistPrefs() {
     unawaited(
-      _prefs.write(
-        (
-          enableScript: _enableScript,
-          autoStart: _autoStart,
-          selected: {..._enabled},
-          settingsOpen: _settingsOpen,
-        ),
-      ),
+      _prefs.write((
+        enableScript: _enableScript,
+        autoStart: _autoStart,
+        selected: {..._enabled},
+        settingsOpen: _settingsOpen,
+      )),
     );
   }
 
@@ -269,7 +269,6 @@ class _NetworkAccelerationViewState
     setState(() => _settingsOpen = value);
     _persistPrefs();
   }
-
 
   int get _ruleCount => accelerationRules(
     _enabled,
@@ -403,10 +402,7 @@ class _NetworkAccelerationViewState
                 .applyProfileDebounce(silence: true);
             return true;
           }, title: appLocalizations.save)
-          .timeout(
-            const Duration(seconds: 8),
-            onTimeout: () => null,
-          );
+          .timeout(const Duration(seconds: 8), onTimeout: () => null);
       // A brief flash is enough; a long forced wait makes the button feel slow.
       final shown = DateTime.now().difference(startedAt).inMilliseconds;
       if (shown < 200) {
@@ -464,10 +460,7 @@ class _NetworkAccelerationViewState
                 .applyProfileDebounce(silence: true);
             return true;
           }, title: appLocalizations.save)
-          .timeout(
-            const Duration(seconds: 8),
-            onTimeout: () => null,
-          );
+          .timeout(const Duration(seconds: 8), onTimeout: () => null);
     } catch (_) {
       applied = null;
     } finally {
@@ -485,11 +478,7 @@ class _NetworkAccelerationViewState
         });
         _syncTicker();
         _persistPrefs();
-        _log(
-          applied == true
-              ? '加速已停止，规则已清空'
-              : '规则已清空，但内核重载失败或超时',
-        );
+        _log(applied == true ? '加速已停止，规则已清空' : '规则已清空，但内核重载失败或超时');
         _showToast(appLocalizations.accelerationStop);
       }
     }
@@ -646,9 +635,15 @@ class _NetworkAccelerationViewState
             onEditMerge: () => _openNested((_) => const MergeConfigView()),
             onResetMerge: _clearRules,
             onProxySettings: () => _openNested((_) => const ProxiesView()),
-            onInstallCert: () => _openNested((_) => MitmOptionsView(isAndroid: system.isAndroid)),
-            onRemoveCert: () => _openNested((_) => MitmOptionsView(isAndroid: system.isAndroid)),
-            onCertInfo: () => _openNested((_) => MitmOptionsView(isAndroid: system.isAndroid)),
+            onInstallCert: () => _openNested(
+              (_) => MitmOptionsView(isAndroid: system.isAndroid),
+            ),
+            onRemoveCert: () => _openNested(
+              (_) => MitmOptionsView(isAndroid: system.isAndroid),
+            ),
+            onCertInfo: () => _openNested(
+              (_) => MitmOptionsView(isAndroid: system.isAndroid),
+            ),
             onOpenCertFolder: () => _openFolder(() => appPath.homeDirPath),
             onOpenHostsFolder: () => _openFolder(() => appPath.homeDirPath),
             onOpenLogFolder: () => _openFolder(() => appPath.homeDirPath),
@@ -665,11 +660,7 @@ class _NetworkAccelerationViewState
                   children: [
                     Expanded(
                       child: Column(
-                        children: [
-                          tabs,
-                          const SizedBox(height: 14),
-                          body,
-                        ],
+                        children: [tabs, const SizedBox(height: 14), body],
                       ),
                     ),
                     if (open) SizedBox(width: _panelWidth, child: panel),
@@ -959,45 +950,52 @@ class _HeroBanner extends StatelessWidget {
     );
     return RepaintBoundary(
       child: Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: ShapeDecoration(
-        shape: AppShape.all(22),
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [base, deep],
+        clipBehavior: Clip.antiAlias,
+        decoration: ShapeDecoration(
+          shape: AppShape.all(22),
+          gradient: LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: [base, deep],
+          ),
         ),
-      ),
-      child: Stack(
-        children: [
-          const Positioned(right: -30, top: -70, child: _Glow(size: 200)),
-          const Positioned(left: 90, bottom: -110, child: _Glow(size: 220)),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                if (constraints.maxWidth < 640) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
+          children: [
+            const Positioned(right: -30, top: -70, child: _Glow(size: 200)),
+            const Positioned(left: 90, bottom: -110, child: _Glow(size: 220)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  if (constraints.maxWidth < 640) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          spacing: 16,
+                          children: [
+                            mark,
+                            Expanded(child: title),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        buttons,
+                      ],
+                    );
+                  }
+                  return Row(
+                    spacing: 20,
                     children: [
-                      Row(
-                        spacing: 16,
-                        children: [mark, Expanded(child: title)],
-                      ),
-                      const SizedBox(height: 16),
+                      mark,
+                      Expanded(child: title),
                       buttons,
                     ],
                   );
-                }
-                return Row(
-                  spacing: 20,
-                  children: [mark, Expanded(child: title), buttons],
-                );
-              },
+                },
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -1114,8 +1112,7 @@ class _ServiceCard extends StatelessWidget {
                                   ),
                                   delay: delays[service.id],
                                   probing: probing.contains(service.id),
-                                  onExpand: () =>
-                                      onExpandService(service.id),
+                                  onExpand: () => onExpandService(service.id),
                                   onProbe: () => onProbe([service]),
                                 )
                               : _ServiceTile(
@@ -1124,10 +1121,8 @@ class _ServiceCard extends StatelessWidget {
                                   delay: delays[service.id],
                                   probing: probing.contains(service.id),
                                   canProbe: canProbe,
-                                  onToggle: (value) => onToggleService(
-                                    service.id,
-                                    value: value,
-                                  ),
+                                  onToggle: (value) =>
+                                      onToggleService(service.id, value: value),
                                   onProbe: () => onProbe([service]),
                                 ),
                         const SizedBox(height: 6),
@@ -1553,7 +1548,9 @@ class _CheckServiceTile extends StatelessWidget {
                               domain,
                               style: AppTextStyle.caption1
                                   .of(context)
-                                  .copyWith(color: colorScheme.onSurfaceVariant),
+                                  .copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
                             ),
                           ),
                       ],
@@ -1633,7 +1630,6 @@ class _DelayText extends StatelessWidget {
   }
 }
 
-
 /// General network diagnostics: DNS, DoH, HTTP connectivity, the node's
 /// outbound IP and the local address. Service-by-service latency lives in the
 /// 加速服务 tab once acceleration is on.
@@ -1643,8 +1639,7 @@ class _NetworkCheckPanel extends ConsumerStatefulWidget {
   final String target;
 
   @override
-  ConsumerState<_NetworkCheckPanel> createState() =>
-      _NetworkCheckPanelState();
+  ConsumerState<_NetworkCheckPanel> createState() => _NetworkCheckPanelState();
 }
 
 class _NetworkCheckPanelState extends ConsumerState<_NetworkCheckPanel> {
@@ -1671,8 +1666,9 @@ class _NetworkCheckPanelState extends ConsumerState<_NetworkCheckPanel> {
     try {
       switch (id) {
         case 'dns':
-          final addresses = await InternetAddress.lookup('www.google.com')
-              .timeout(_timeout);
+          final addresses = await InternetAddress.lookup(
+            'www.google.com',
+          ).timeout(_timeout);
           detail = addresses.isEmpty ? '—' : addresses.first.address;
           break;
         case 'doh':
@@ -1697,13 +1693,15 @@ class _NetworkCheckPanelState extends ConsumerState<_NetworkCheckPanel> {
             detail = appLocalizations.accelerationNeedCore;
             break;
           }
-          final result = await ref.read(coreHandlerProvider).testDelay(
-            TestDelayParams(
-              proxyName: node,
-              testUrl: 'https://www.google.com/generate_204',
-              timeout: _timeout.inMilliseconds,
-            ),
-          );
+          final result = await ref
+              .read(coreHandlerProvider)
+              .testDelay(
+                TestDelayParams(
+                  proxyName: node,
+                  testUrl: 'https://www.google.com/generate_204',
+                  timeout: _timeout.inMilliseconds,
+                ),
+              );
           delay = result.value;
           detail = delay == null || delay < 0
               ? appLocalizations.timeout
@@ -1804,8 +1802,10 @@ class _NetworkCheckPanelState extends ConsumerState<_NetworkCheckPanel> {
                     children: [
                       Text(
                         appLocalizations.accelerationCheck,
-                        style: AppTextStyle.subheadline
-                            .of(context, emphasized: true),
+                        style: AppTextStyle.subheadline.of(
+                          context,
+                          emphasized: true,
+                        ),
                       ),
                       Text(
                         appLocalizations.accelerationNetworkCheckHint,
@@ -1880,7 +1880,8 @@ class _CheckResult extends StatelessWidget {
     if (value.running) {
       return const ActivityIndicator(size: 14);
     }
-    final color = context.colorScheme.delayColor(value.delay) ??
+    final color =
+        context.colorScheme.delayColor(value.delay) ??
         context.colorScheme.onSurfaceVariant;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -1894,9 +1895,10 @@ class _CheckResult extends StatelessWidget {
         if (value.delay != null)
           Text(
             '${value.delay} ms',
-            style: AppTextStyle.caption1.of(context).toTabular.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
+            style: AppTextStyle.caption1
+                .of(context)
+                .toTabular
+                .copyWith(color: context.colorScheme.onSurfaceVariant),
           ),
       ],
     );

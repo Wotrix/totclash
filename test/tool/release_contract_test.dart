@@ -158,7 +158,8 @@ void main() {
         p.join(temp.path, 'TotClash-0.9.5-windows-arm64-setup.exe'),
       ).deleteSync();
 
-      const missing = 'TotClash-0.9.5-windows-arm64-setup.exe, which is missing';
+      const missing =
+          'TotClash-0.9.5-windows-arm64-setup.exe, which is missing';
       expect(releaseContractFailures(Directory.current.path, temp.path), [
         '$siteScript looks for $missing',
         '$releaseNotesTemplate looks for $missing',

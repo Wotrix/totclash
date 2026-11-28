@@ -36,10 +36,12 @@ Map<String, String> _trimmedPathEnvironment(BuildInput input) {
 Map<String, String> _bindgenEnvironment(BuildInput input) {
   final external = Platform.environment['LIBCLANG_PATH'];
   if (external != null && external.isNotEmpty) {
-    final ndkHome = Platform.environment['ANDROID_NDK_HOME'] ??
+    final ndkHome =
+        Platform.environment['ANDROID_NDK_HOME'] ??
         Platform.environment['ANDROID_NDK_ROOT'];
     if (ndkHome != null && ndkHome.isNotEmpty) {
-      final llvmRoot = ndkHome.replaceAll(r'\\', '/') +
+      final llvmRoot =
+          ndkHome.replaceAll(r'\\', '/') +
           '/toolchains/llvm/prebuilt/windows-x86_64';
       final llvm = Directory(llvmRoot);
       if (llvm.existsSync()) {

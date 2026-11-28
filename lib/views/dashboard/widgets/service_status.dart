@@ -471,12 +471,7 @@ class _OutboundIpLine extends StatelessWidget {
       spacing: 4,
       children: [
         if (flag != null)
-          CountryFlag(
-            code: flag,
-            width: 18,
-            height: 13,
-            style: style,
-          ),
+          CountryFlag(code: flag, width: 18, height: 13, style: style),
         if (address != null)
           Flexible(
             child: IpQualityText(ip: address, style: style),

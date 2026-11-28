@@ -147,7 +147,10 @@ const accelerationPlatformPresets = <AccelerationPreset>[
       AccelerationService(
         id: 'steam.cover',
         label: 'Steam 社区视频封面加载',
-        domains: ['video.akamai.steamstatic.com', 'video.fastly.steamstatic.com'],
+        domains: [
+          'video.akamai.steamstatic.com',
+          'video.fastly.steamstatic.com',
+        ],
         beta: true,
       ),
       AccelerationService(
@@ -185,10 +188,7 @@ const accelerationPlatformPresets = <AccelerationPreset>[
       AccelerationService(
         id: 'twitch.drops',
         label: 'Twitch 直播掉宝服务',
-        domains: [
-          'countess.twitch.tv',
-          'pubsub-edge.twitch.tv',
-        ],
+        domains: ['countess.twitch.tv', 'pubsub-edge.twitch.tv'],
         subdomains: [
           'countess.twitch.tv',
           'video-edge-d6c541.pdx01.abs.hls.ttvnw.net',
@@ -305,7 +305,11 @@ const accelerationPlatformPresets = <AccelerationPreset>[
         id: 'microsoft.store',
         label: 'Microsoft Store',
         domains: ['store.microsoft.com', 'microsoft.com'],
-        subdomains: ['store.microsoft.com', 'www.microsoft.com', 'login.live.com'],
+        subdomains: [
+          'store.microsoft.com',
+          'www.microsoft.com',
+          'login.live.com',
+        ],
       ),
     ],
   ),
@@ -519,11 +523,7 @@ const accelerationPlatformPresets = <AccelerationPreset>[
     category: AccelerationCategory.platform,
     processes: ['EADesktop.exe', 'Origin.exe'],
     services: [
-      AccelerationService(
-        id: 'ea.store',
-        label: 'EA 商店',
-        domains: ['ea.com'],
-      ),
+      AccelerationService(id: 'ea.store', label: 'EA 商店', domains: ['ea.com']),
       AccelerationService(
         id: 'ea.origin',
         label: 'Origin 客户端',
@@ -746,8 +746,8 @@ AccelerationState accelerationStateFrom(
   }
   final values = <String>{
     for (final rule in texts)
-      if (rule.split(',').length >= 2 &&
-          !rule.startsWith('MATCH,')) rule.split(',')[1].trim(),
+      if (rule.split(',').length >= 2 && !rule.startsWith('MATCH,'))
+        rule.split(',')[1].trim(),
   };
   final enabled = <String>{};
   for (final preset in accelerationPresets) {

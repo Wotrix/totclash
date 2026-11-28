@@ -25,7 +25,10 @@ extension StringExtension on String {
   String _cleanPastedUrl() {
     var value = trim();
     // Browser/IM copies often add zero-width characters and trailing punctuation.
-    value = value.replaceAll(RegExp(r'[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]'), '');
+    value = value.replaceAll(
+      RegExp(r'[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]'),
+      '',
+    );
     while (value.isNotEmpty &&
         (value.endsWith(')') ||
             value.endsWith(']') ||

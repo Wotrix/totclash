@@ -207,8 +207,10 @@ event-interaction https://cdn.test/info.js, tag=Info, img-url=info.system
       expect(content.skipVerifyHostname, ['a.test']);
     });
 
-    test('turn IP rewrites into rules and name the sections TotClash lacks', () {
-      const module = r'''
+    test(
+      'turn IP rewrites into rules and name the sections TotClash lacks',
+      () {
+        const module = r'''
 [IP Rewrite]
 203.0.113.0/24 = reject
 2001:db8::/32 = drop
@@ -223,18 +225,19 @@ Info = script-name=info
 [WireGuard Home]
 private-key = x
 ''';
-      final content = parseMitmModule(module);
-      expect(content.rules, [
-        'IP-CIDR,203.0.113.0/24,REJECT,no-resolve',
-        'IP-CIDR6,2001:db8::/32,REJECT-DROP,no-resolve',
-      ]);
-      expect(content.skipped.map((skip) => skip.reason), [
-        MitmModuleSkipReason.reflect,
-        MitmModuleSkipReason.proxies,
-        MitmModuleSkipReason.appOnly,
-        MitmModuleSkipReason.appOnly,
-      ]);
-    });
+        final content = parseMitmModule(module);
+        expect(content.rules, [
+          'IP-CIDR,203.0.113.0/24,REJECT,no-resolve',
+          'IP-CIDR6,2001:db8::/32,REJECT-DROP,no-resolve',
+        ]);
+        expect(content.skipped.map((skip) => skip.reason), [
+          MitmModuleSkipReason.reflect,
+          MitmModuleSkipReason.proxies,
+          MitmModuleSkipReason.appOnly,
+          MitmModuleSkipReason.appOnly,
+        ]);
+      },
+    );
 
     test('split Loon header-add pairs and approximate reject-video', () {
       const plugin = r'''

@@ -261,17 +261,17 @@ class AppSidebarContainer extends ConsumerWidget {
                 borderRadius: const BorderRadius.horizontal(
                   left: Radius.circular(14),
                 ),
-              child: LayoutBuilder(
-                builder: (_, constraints) {
-                  _updateSideBarWidth(ref, constraints.maxWidth);
-                  return MediaQuery.removePadding(
-                    context: context,
-                    removeLeft: hasSidebar && isLtr,
-                    removeRight: hasSidebar && !isLtr,
-                    child: child,
-                  );
-                },
-              ),
+                child: LayoutBuilder(
+                  builder: (_, constraints) {
+                    _updateSideBarWidth(ref, constraints.maxWidth);
+                    return MediaQuery.removePadding(
+                      context: context,
+                      removeLeft: hasSidebar && isLtr,
+                      removeRight: hasSidebar && !isLtr,
+                      child: child,
+                    );
+                  },
+                ),
               ),
             ),
           ),

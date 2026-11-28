@@ -3,7 +3,8 @@ import 'dart:io';
 import 'yaml.dart';
 
 /// The starting point offered in the merge editor.
-const mergeConfigTemplate = '''# Applied to every profile before scripts and overrides.
+const mergeConfigTemplate =
+    '''# Applied to every profile before scripts and overrides.
 # Lists and scalar values replace the profile value.
 # Maps are merged key by key, except dns (shallow overlay) and hosts (replace).
 dns:
@@ -52,8 +53,7 @@ Map<String, dynamic> applyConfigMerge(
         value is Map &&
         result.containsKey(key)) {
       final dns = <String, dynamic>{
-        for (final entry in existing.entries)
-          entry.key.toString(): entry.value,
+        for (final entry in existing.entries) entry.key.toString(): entry.value,
       };
       dns.addAll(_lowercaseKeys(value));
       result[key] = dns;
@@ -63,9 +63,7 @@ Map<String, dynamic> applyConfigMerge(
       result[key] = value;
       continue;
     }
-    result[key] = result.containsKey(key)
-        ? _deepMerge(existing, value)
-        : value;
+    result[key] = result.containsKey(key) ? _deepMerge(existing, value) : value;
   }
   return result;
 }
