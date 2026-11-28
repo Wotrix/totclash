@@ -5,11 +5,11 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'common.dart';
 
 extension PackageInfoExtension on PackageInfo {
-  String get ua => [
-    '$appName/v$version',
-    'clash-verge',
-    'Platform/${Platform.operatingSystem}',
-  ].join(' ');
+  /// A subscription server answers a client it does not know with a refusal,
+  /// so the name it reads first is a client it serves and the app's own name
+  /// follows in parentheses, where it still tells a server log which one asked.
+  String get ua =>
+      '$subscriptionClientUa ($appName/v$version; ${Platform.operatingSystem})';
 }
 
 const releaseNotesBeginMarker = '<!-- totclash:changelog:begin -->';

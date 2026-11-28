@@ -21,6 +21,9 @@ class _StalledHttpClient extends Fake implements HttpClient {
   String Function(Uri url)? findProxy;
 
   @override
+  String? userAgent;
+
+  @override
   Future<HttpClientRequest> openUrl(String method, Uri url) =>
       Completer<HttpClientRequest>().future;
 }
@@ -126,6 +129,15 @@ const _feed = '''
   </entry>
 </feed>
 ''';
+
+/// A request a server answered with [status].
+DioException _answered(int status) {
+  final options = RequestOptions(path: 'https://example.com/a.yaml');
+  return DioException(
+    requestOptions: options,
+    response: Response(requestOptions: options, statusCode: status),
+  );
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -557,6 +569,103 @@ void main() {
           'Basic ${base64.encode(utf8.encode('me@mail.com:p:w'))}',
         );
       }
+    });
+  });
+
+  group('downloadUserAgents', () {
+    test('tries the app user agent before the client names', () {
+      expect(downloadUserAgents('TotClash/v0.1.0 (windows)'), [
+        'TotClash/v0.1.0 (windows)',
+        ...compatibleUserAgents,
+      ]);
+    });
+
+    test('starts with a client name when there is no user agent', () {
+      expect(downloadUserAgents(null), compatibleUserAgents);
+      expect(downloadUserAgents('  '), compatibleUserAgents);
+    });
+
+    test('never offers the same user agent twice', () {
+      expect(
+        downloadUserAgents(compatibleUserAgents.first),
+        compatibleUserAgents,
+      );
+    });
+  });
+
+  group('isClientRefusal', () {
+    test('reads the status a server refuses a client with', () {
+      for (final status in [
+        HttpStatus.forbidden,
+        HttpStatus.misdirectedRequest,
+      ]) {
+        expect(isClientRefusal(_answered(status)), isTrue);
+      }
+    });
+
+    test('leaves every other failure alone', () {
+      for (final status in [
+        HttpStatus.notFound,
+        HttpStatus.internalServerError,
+      ]) {
+        expect(isClientRefusal(_answered(status)), isFalse);
+      }
+      expect(
+        isClientRefusal(
+          DioException(requestOptions: RequestOptions(path: '/a.yaml')),
+        ),
+        isFalse,
+      );
+    });
+  });
+
+  group('firstAccepted', () {
+    test('answers with the first client the server accepts', () async {
+      final tried = <String>[];
+      final answer = await firstAccepted(compatibleUserAgents, (
+        userAgent,
+      ) async {
+        tried.add(userAgent);
+        if (userAgent != compatibleUserAgents.last) {
+          throw _answered(HttpStatus.forbidden);
+        }
+        return 'config';
+      });
+
+      expect(answer, 'config');
+      expect(tried, compatibleUserAgents);
+    });
+
+    test('stops at a failure that is not a refusal', () async {
+      final tried = <String>[];
+      await expectLater(
+        firstAccepted(compatibleUserAgents, (userAgent) async {
+          tried.add(userAgent);
+          throw _answered(HttpStatus.internalServerError);
+        }),
+        throwsA(isA<DioException>()),
+      );
+
+      expect(tried, [compatibleUserAgents.first]);
+    });
+
+    test('reports the first refusal when every client is refused', () async {
+      final tried = <String>[];
+      await expectLater(
+        firstAccepted(compatibleUserAgents, (userAgent) async {
+          tried.add(userAgent);
+          throw _answered(HttpStatus.forbidden);
+        }),
+        throwsA(
+          isA<DioException>().having(
+            (error) => error.response?.statusCode,
+            'status',
+            HttpStatus.forbidden,
+          ),
+        ),
+      );
+
+      expect(tried, compatibleUserAgents);
     });
   });
 

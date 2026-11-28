@@ -87,6 +87,17 @@ const probeConfirmDelay = Duration(seconds: 1);
 
 const downloadTimeoutDuration = Duration(seconds: 20);
 
+/// A subscription server serves only the clients it knows by name, so the name
+/// it reads first is one of these, with the app's own name after it.
+const subscriptionClientUa = 'clash-verge/v2.4.2';
+
+/// Each of these is tried in turn when a server refuses the user agent above.
+const compatibleUserAgents = [
+  subscriptionClientUa,
+  'mihomo/1.19.0',
+  'clash.meta/1.19.0',
+];
+
 /// A healthy source answers within a second; past this the outbound is down.
 const outboundIpTimeoutDuration = Duration(seconds: 6);
 

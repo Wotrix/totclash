@@ -19,7 +19,6 @@ class Request {
   static const _releasePages = 5;
 
   late final Dio dio;
-  late final Dio _clashDio;
 
   /// Refuses an untrusted certificate even with the certificate check turned
   /// off, because what it fetches is installed, on Windows as administrator.
@@ -35,17 +34,6 @@ class Request {
 
   Request() {
     dio = Dio(BaseOptions(headers: {'User-Agent': browserUa}));
-    _clashDio = Dio();
-    _clashDio.httpClientAdapter = IOHttpClientAdapter(
-      createHttpClient: () {
-        final client = HttpClient();
-        client.findProxy = (Uri uri) {
-          client.userAgent = globalState.ua;
-          return _findProxy(uri);
-        };
-        return client;
-      },
-    );
     releaseDio = Dio(BaseOptions(headers: {'User-Agent': browserUa}));
     releaseDio.httpClientAdapter = IOHttpClientAdapter(
       createHttpClient: () {
@@ -64,10 +52,33 @@ class Request {
     return TotClashHttpOverrides.findProxyForReader(read, uri);
   }
 
+  /// A server that serves only the clients it knows refuses the app's own user
+  /// agent, so each refusal is retried as the client names it does serve.
   Future<Response<T>> _download<T>(String url, ResponseType responseType) {
     final target = downloadTarget(url);
+    return firstAccepted(
+      downloadUserAgents(_preferredUserAgent),
+      (candidate) => _fetch<T>(target, responseType, candidate),
+    );
+  }
+
+  /// Null until the app has attached, when the client names a server is known
+  /// to serve are the only ones there are to offer.
+  String? get _preferredUserAgent {
+    final chosen = userAgent;
+    if (chosen != null && chosen.trim().isNotEmpty) {
+      return chosen;
+    }
+    return _read == null ? null : globalState.ua;
+  }
+
+  Future<Response<T>> _fetch<T>(
+    ({Uri uri, Map<String, Object> headers}) target,
+    ResponseType responseType,
+    String userAgent,
+  ) {
     final cancelToken = CancelToken();
-    return _clashDio
+    return _dioWith(userAgent)
         .getUri<T>(
           target.uri,
           options: Options(responseType: responseType, headers: target.headers),
@@ -79,10 +90,24 @@ class Request {
             cancelToken.cancel();
             throw DioException.receiveTimeout(
               timeout: downloadTimeoutDuration,
-              requestOptions: RequestOptions(path: url),
+              requestOptions: RequestOptions(path: target.uri.toString()),
             );
           },
         );
+  }
+
+  /// dart:io writes its own user agent beside a `User-Agent` header rather than
+  /// replacing it, so the client carries the name and the request does not.
+  Dio _dioWith(String userAgent) {
+    final dio = Dio();
+    dio.httpClientAdapter = IOHttpClientAdapter(
+      createHttpClient: () {
+        return HttpClient()
+          ..userAgent = userAgent
+          ..findProxy = _findProxy;
+      },
+    );
+    return dio;
   }
 
   Future<Response<Uint8List>> getFileResponseForUrl(String url) async {
@@ -344,6 +369,46 @@ String _decodeUserInfo(String value) {
   } on ArgumentError {
     return value;
   }
+}
+
+/// The app's own user agent first, then each client name a subscription server
+/// is more likely to serve.
+@visibleForTesting
+List<String> downloadUserAgents(String? preferred) {
+  return {
+    if (preferred != null && preferred.trim().isNotEmpty) preferred.trim(),
+    ...compatibleUserAgents,
+  }.toList();
+}
+
+/// Answers the first attempt a server accepts, and the first refusal when it
+/// accepts none of them.
+@visibleForTesting
+Future<T> firstAccepted<T>(
+  List<String> userAgents,
+  Future<T> Function(String userAgent) attempt,
+) async {
+  DioException? refused;
+  for (final userAgent in userAgents) {
+    try {
+      return await attempt(userAgent);
+    } on DioException catch (error) {
+      if (!isClientRefusal(error)) {
+        rethrow;
+      }
+      refused ??= error;
+    }
+  }
+  throw refused!;
+}
+
+/// A server that serves only the clients it knows answers 403, and 421 when it
+/// reads the user agent as a client it cannot serve.
+@visibleForTesting
+bool isClientRefusal(DioException error) {
+  final status = error.response?.statusCode;
+  return status == HttpStatus.forbidden ||
+      status == HttpStatus.misdirectedRequest;
 }
 
 String? getFileNameForDisposition(String? disposition) {

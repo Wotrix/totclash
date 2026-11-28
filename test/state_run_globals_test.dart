@@ -45,6 +45,7 @@ void main() {
 
       expect(globalState.ua, _packageInfo.ua);
       expect(globalState.ua, contains('TotClash/v1.2.3'));
+      expect(globalState.ua, startsWith(subscriptionClientUa));
     });
 
     test('prefers the configured global user agent', () {
