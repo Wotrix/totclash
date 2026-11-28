@@ -82,3 +82,5 @@ devtools_options.yaml
 
 # build artifacts
 artifacts/*.zip
+
+artifacts/*.apk
