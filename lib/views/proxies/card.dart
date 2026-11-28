@@ -4,6 +4,7 @@ import 'package:tot_clash/models/models.dart';
 import 'package:tot_clash/providers/providers.dart';
 import 'package:tot_clash/state.dart';
 import 'package:tot_clash/ui/icons/icons.dart';
+import 'package:tot_clash/ui/ui.dart';
 import 'package:tot_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,27 +60,33 @@ class ProxyCard extends ConsumerWidget {
   Measure get measure => globalState.measure;
 
   Widget _buildProxyNameText(BuildContext context) {
-    if (type == ProxyCardType.compact) {
+    final style = AppTextStyle.subheadline.of(context);
+    final countryCode = countryCodeFromName(proxy.name);
+    final name = EmojiText(
+      proxy.name,
+      maxLines: type == ProxyCardType.compact ? 1 : 2,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    if (countryCode == null) {
       return SizedBox(
-        height: measure.textHeight(AppTextStyle.subheadline) * 1,
-        child: EmojiText(
-          proxy.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTextStyle.subheadline.of(context),
-        ),
-      );
-    } else {
-      return SizedBox(
-        height: measure.textHeight(AppTextStyle.subheadline) * 2,
-        child: EmojiText(
-          proxy.name,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: AppTextStyle.subheadline.of(context),
-        ),
+        height: measure.textHeight(AppTextStyle.subheadline) *
+            (type == ProxyCardType.compact ? 1 : 2),
+        child: name,
       );
     }
+    return SizedBox(
+      height: measure.textHeight(AppTextStyle.subheadline) *
+          (type == ProxyCardType.compact ? 1 : 2),
+      child: Row(
+        spacing: 6,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          CountryFlag(code: countryCode, width: 20, height: 15),
+          Expanded(child: name),
+        ],
+      ),
+    );
   }
 
   void _handleSelect(WidgetRef ref) {

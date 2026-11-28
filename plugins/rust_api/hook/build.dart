@@ -34,6 +34,26 @@ Map<String, String> _trimmedPathEnvironment(BuildInput input) {
 // rquickjs runs bindgen on Android, which must load the NDK's libclang; Linux
 // NDKs before r26 keep it under lib64, later ones and every macOS NDK under lib.
 Map<String, String> _bindgenEnvironment(BuildInput input) {
+  final external = Platform.environment['LIBCLANG_PATH'];
+  if (external != null && external.isNotEmpty) {
+    final ndkHome = Platform.environment['ANDROID_NDK_HOME'] ??
+        Platform.environment['ANDROID_NDK_ROOT'];
+    if (ndkHome != null && ndkHome.isNotEmpty) {
+      final llvmRoot = ndkHome.replaceAll(r'\\', '/') +
+          '/toolchains/llvm/prebuilt/windows-x86_64';
+      final llvm = Directory(llvmRoot);
+      if (llvm.existsSync()) {
+        return {
+          'LIBCLANG_PATH': external,
+          'BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android':
+              '--sysroot=$llvmRoot/sysroot '
+              '-I$llvmRoot/sysroot/usr/include/aarch64-linux-android '
+              '-isystem $llvmRoot/lib/clang/19/include',
+        };
+      }
+    }
+    return {'LIBCLANG_PATH': external};
+  }
   if (!input.config.buildCodeAssets ||
       input.config.code.targetOS != OS.android) {
     return const {};

@@ -11,7 +11,8 @@ extension StringExtension on String {
   bool get isUrl => webUri != null;
 
   Uri? get webUri {
-    final uri = Uri.tryParse(this) ?? _parseWithBareAtInUserInfo(this);
+    final cleaned = _cleanPastedUrl();
+    final uri = Uri.tryParse(cleaned) ?? _parseWithBareAtInUserInfo(cleaned);
     return uri != null &&
             (uri.scheme == 'http' ||
                 uri.scheme == 'https' ||
@@ -19,6 +20,23 @@ extension StringExtension on String {
             uri.host.isNotEmpty
         ? uri
         : null;
+  }
+
+  String _cleanPastedUrl() {
+    var value = trim();
+    // Browser/IM copies often add zero-width characters and trailing punctuation.
+    value = value.replaceAll(RegExp(r'[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]'), '');
+    while (value.isNotEmpty &&
+        (value.endsWith(')') ||
+            value.endsWith(']') ||
+            value.endsWith('}') ||
+            value.endsWith(',') ||
+            value.endsWith(';') ||
+            value.endsWith('。') ||
+            value.endsWith('，'))) {
+      value = value.substring(0, value.length - 1).trimRight();
+    }
+    return value;
   }
 
   bool get isShareLink {
