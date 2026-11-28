@@ -11,6 +11,13 @@ void main() {
       expect('https://example.com/path?q=1'.isUrl, isTrue);
     });
 
+    test('accepts a subscription URL with a token query', () {
+      const url =
+          'https://api1.0443.org.uk/api/RioLU-System/Client/Config/Pull?token=c1c11147ab52c8dbc2e2ee5a2f254aa5';
+      expect(url.isUrl, isTrue);
+      expect('\u200B$url\u200B'.isUrl, isTrue);
+    });
+
     test('valid ftp URL', () {
       expect('ftp://files.example.com'.isUrl, isTrue);
     });
