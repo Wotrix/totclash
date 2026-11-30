@@ -1,5 +1,21 @@
 import 'flag_codes.dart';
 
+/// The regional-indicator pair a two-letter code spells, for the flag set that
+/// ships as images: a code without one still shows as its own letters.
+extension CountryFlagEmoji on String {
+  String get countryFlagEmoji {
+    final code = toUpperCase();
+    if (!RegExp(r'^[A-Z]{2}$').hasMatch(code)) {
+      return this;
+    }
+    const regionalIndicatorA = 0x1F1E6;
+    return String.fromCharCodes([
+      code.codeUnitAt(0) - 0x41 + regionalIndicatorA,
+      code.codeUnitAt(1) - 0x41 + regionalIndicatorA,
+    ]);
+  }
+}
+
 const _namedCountries = <(String keyword, String code)>[
   ('中国香港', 'HK'),
   ('香港', 'HK'),

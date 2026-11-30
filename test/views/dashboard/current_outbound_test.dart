@@ -27,7 +27,6 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/glyph_finders.dart';
 import '../../helpers/test_app.dart';
-import 'package:prism_ui/prism_ui.dart';
 import '../../helpers/host_scaffold.dart';
 
 const _ip = '203.0.113.9';
@@ -210,7 +209,7 @@ void main() {
       await tester.pump();
 
       expect(find.text(_ip), findsOneWidget);
-      expect(find.text('GB'), findsOneWidget);
+      expect(tester.widget<CountryFlag>(find.byType(CountryFlag)).code, 'GB');
       expect(find.text('Residential'), findsOneWidget);
       expect(_chip(tester, 'Quality Good').tone, DashboardChipTone.ok);
       expect(find.text('Example Broadband'), findsOneWidget);
@@ -248,7 +247,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('GB'), findsOneWidget);
+      expect(tester.widget<CountryFlag>(find.byType(CountryFlag)).code, 'GB');
       expect(find.text('Not running'), findsOneWidget);
       expect(_chip(tester, 'Unknown type').tone, DashboardChipTone.idle);
       expect(find.byType(DashboardChip), findsNWidgets(2));

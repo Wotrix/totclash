@@ -152,37 +152,48 @@ class Request {
   /// `releases/latest` never names a prerelease, so this reads the list. The
   /// feed answers without the hourly API quota but carries no release body,
   /// and holds only GitHub's ten newest entries, so each can be probed.
-  Future<Map<String, dynamic>> newestOfAllReleases() async {
-    try {
-      for (var page = 1; page <= _releasePages; page++) {
-        final response = await dio.get<List<dynamic>>(
-          'https://api.github.com/repos/$repository/releases',
-          queryParameters: {'per_page': _releasesPerPage, 'page': page},
-          options: Options(responseType: ResponseType.json),
-        );
-        final listed = response.data!;
-        final releases = {
-          for (final release in listed)
-            if (release case {'draft': false, 'tag_name': final String tag})
-              tag: release as Map<String, dynamic>,
-        };
-        for (final tag in _candidates(releases.keys)) {
-          if (releases[tag] case {
-            'assets': final List<dynamic> assets,
-          } when _namesChecksums(assets, tag)) {
-            return releases[tag]!;
-          }
-        }
-        if (listed.length < _releasesPerPage) {
-          break;
+  Future<Map<String, dynamic>> _newestFromHost(ReleaseHost host) async {
+    for (var page = 1; page <= _releasePages; page++) {
+      final response = await dio.get<List<dynamic>>(
+        host.releasesUri(page: page, perPage: _releasesPerPage).toString(),
+        options: Options(responseType: ResponseType.json),
+      );
+      final listed = response.data!;
+      final releases = {
+        for (final release in listed)
+          if (release case {'draft': false, 'tag_name': final String tag})
+            tag: release as Map<String, dynamic>,
+      };
+      for (final tag in _candidates(releases.keys)) {
+        if (releases[tag] case {
+          'assets': final List<dynamic> assets,
+        } when _namesChecksums(assets, tag)) {
+          return releases[tag]!;
         }
       }
-      throw FormatException('No ${appReleaseLine.name} release in the list');
-    } on DioException catch (error) {
-      commonPrint.log(
-        'release list API failed: ${compactError(error)}',
-        logLevel: LogLevel.warning,
-      );
+      if (listed.length < _releasesPerPage) {
+        break;
+      }
+    }
+    throw FormatException('No ${appReleaseLine.name} release in the list');
+  }
+
+  Future<Map<String, dynamic>> newestOfAllReleases() async {
+    DioException? refused;
+    for (final host in ReleaseHost.values) {
+      try {
+        final release = await _newestFromHost(host);
+        setActiveReleaseHost(host);
+        return release;
+      } on DioException catch (error) {
+        refused ??= error;
+        commonPrint.log(
+          'release list API failed on ${host.webHost}: ${compactError(error)}',
+          logLevel: LogLevel.warning,
+        );
+      } catch (_) {
+        // A host that cannot be reached at all is simply skipped.
+      }
     }
     final response = await dio.get<String>(
       'https://github.com/$repository/releases.atom',
@@ -191,6 +202,7 @@ class Request {
     for (final tag in _candidates(releaseTagsOfFeed(response.data ?? ''))) {
       if (await _hasChecksums(tag)) return {'tag_name': tag};
     }
+    if (refused != null) throw refused;
     throw FormatException('No ${appReleaseLine.name} release in the feed');
   }
 
@@ -219,19 +231,22 @@ class Request {
     }
   }
 
-  /// The release page redirect still answers once the hourly API quota is spent.
-  Future<Map<String, dynamic>> latestRelease() async {
+  /// The release page redirect still answers once the hourly API quota is
+  /// spent. Both mirrors are tried so whichever this network reaches serves
+  /// the version check, and downloads then follow that host.
+  Future<Map<String, dynamic>> _latestFromHost(ReleaseHost host) async {
     try {
       final response = await dio.get<Map<String, dynamic>>(
-        'https://api.github.com/repos/$repository/releases/latest',
+        host.latestReleaseUri().toString(),
         options: Options(responseType: ResponseType.json),
       );
       return response.data!;
     } on DioException catch (error) {
       commonPrint.log(
-        'latest release API failed: ${compactError(error)}',
+        'latest release API failed on ${host.webHost}: ${compactError(error)}',
         logLevel: LogLevel.warning,
       );
+      if (host != ReleaseHost.github) rethrow;
     }
     final response = await dio.get<void>(
       'https://github.com/$repository/releases/latest',
@@ -247,6 +262,23 @@ class Request {
       throw FormatException('No release tag in the redirect', location);
     }
     return {'tag_name': segments[tagIndex]};
+  }
+
+  Future<Map<String, dynamic>> latestRelease() async {
+    DioException? refused;
+    for (final host in ReleaseHost.values) {
+      try {
+        final release = await _latestFromHost(host);
+        setActiveReleaseHost(host);
+        return release;
+      } on DioException catch (error) {
+        refused ??= error;
+      } catch (_) {
+        // A host that cannot be reached at all is simply skipped.
+      }
+    }
+    if (refused != null) throw refused;
+    throw FormatException('No ${appReleaseLine.name} release on any host');
   }
 
   Future<String> downloadVerifiedRelease({

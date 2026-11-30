@@ -57,6 +57,15 @@ OutboundIpResult _address(String ip, String country) => OutboundIpResult(
   routeVersion: 1,
 );
 
+/// Rows draw the country as a flag image, so a row's country is the code its
+/// flag carries rather than the regional-indicator text it used to spell.
+List<String> flagsIn(WidgetTester tester, Finder scope) => tester
+    .widgetList<CountryFlag>(
+      find.descendant(of: scope, matching: find.byType(CountryFlag)),
+    )
+    .map((flag) => flag.code)
+    .toList();
+
 void main() {
   setUpAll(() {
     registerFallbackValue(const ServiceCheckParams(timeout: 0));
@@ -412,10 +421,7 @@ void main() {
         find.descendant(of: sheet, matching: find.text('203.0.113.7')),
         findsWidgets,
       );
-      expect(
-        find.descendant(of: sheet, matching: find.text('\u{1F1FA}\u{1F1F8}')),
-        findsWidgets,
-      );
+      expect(flagsIn(tester, sheet), contains('US'));
       expect(
         find.descendant(of: sheet, matching: find.text('HK-01')),
         findsNothing,
@@ -531,7 +537,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(ServiceStatusCard));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('\u{1F1FA}\u{1F1F8}').first);
+      await tester.tap(find.byType(CountryFlag).first);
       await tester.pump();
       await tester.pump(commonDuration * 2);
       final height = tester
@@ -591,7 +597,10 @@ void main() {
           find.descendant(of: sheet, matching: find.text(text));
 
       expect(inSheet('198.51.100.9'), findsOneWidget);
-      expect(inSheet('\u{1F1FA}\u{1F1F8}'), findsOneWidget);
+      expect(
+        flagsIn(tester, sheet).where((code) => code == 'US'),
+        hasLength(1),
+      );
       expect(inSheet('203.0.113.7'), findsWidgets);
       expect(outboundIps, ['HK-01']);
     },
@@ -609,10 +618,7 @@ void main() {
       find.descendant(of: sheet, matching: find.text('HK-01')),
       findsWidgets,
     );
-    expect(
-      find.descendant(of: sheet, matching: find.text('\u{1F1EF}\u{1F1F5}')),
-      findsWidgets,
-    );
+    expect(flagsIn(tester, sheet), contains('JP'));
   });
 
   testWidgets('tapping the card lists every service in a sheet', (

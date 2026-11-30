@@ -170,6 +170,43 @@ void main() {
     );
   });
 
+  group('release hosts', () {
+    test('the CNB mirror mirrors the GitHub release paths', () {
+      expect(
+        ReleaseHost.github.assetUri('v0.1.0', 'a.apk').toString(),
+        'https://github.com/Wotrix/totclash/releases/download/v0.1.0/a.apk',
+      );
+      expect(
+        ReleaseHost.cnb.assetUri('v0.1.0', 'a.apk').toString(),
+        'https://cnb.cool/NTZ-333/Totclash/-/releases/download/v0.1.0/a.apk',
+      );
+      expect(
+        ReleaseHost.cnb.latestReleaseUri().toString(),
+        'https://api.cnb.cool/NTZ-333/Totclash/-/releases/latest',
+      );
+    });
+
+    test('a version check follows the host that answers', () async {
+      final request = Request()
+        ..dio.httpClientAdapter = _HostAdapter({
+          'api.github.com': () => ResponseBody.fromString('{}', 403),
+          'github.com': () => ResponseBody.fromString('', 503),
+          'api.cnb.cool': () => ResponseBody.fromString(
+            '{"tag_name":"v9.9.9"}',
+            200,
+            headers: {
+              Headers.contentTypeHeader: [Headers.jsonContentType],
+            },
+          ),
+        });
+      addTearDown(() => setActiveReleaseHost(ReleaseHost.github));
+
+      expect((await request.latestRelease())['tag_name'], 'v9.9.9');
+      expect(activeReleaseHost, ReleaseHost.cnb);
+      expect(releaseAssetUri('v9.9.9', 'a.apk').host, 'cnb.cool');
+    });
+  });
+
   group('latestRelease', () {
     Request requestAnswering(Map<String, ResponseBody Function()> byHost) {
       return Request()..dio.httpClientAdapter = _HostAdapter(byHost);

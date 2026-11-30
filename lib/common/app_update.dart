@@ -90,14 +90,58 @@ String installedVersionName(
   builtTag: builtTag,
 ).replaceFirst(RegExp('^v'), '');
 
-Future<bool> openReleasePage(String tag) {
-  return launchReleasePage(
-    Uri.https('github.com', '/$repository/releases/tag/$tag'),
+/// Both hosts publish the same release shape. Whichever answers the version
+/// check also serves the download and the page, so a host that is unreachable
+/// from this network never leaves the user with a dead link.
+enum ReleaseHost {
+  github('api.github.com', 'github.com', 'Wotrix/totclash'),
+  cnb('api.cnb.cool', 'cnb.cool', 'NTZ-333/Totclash');
+
+  const ReleaseHost(this.apiHost, this.webHost, this.repository);
+
+  final String apiHost;
+  final String webHost;
+  final String repository;
+
+  Uri latestReleaseUri() => switch (this) {
+    github => Uri.https(apiHost, '/repos/$repository/releases/latest'),
+    cnb => Uri.https(apiHost, '/$repository/-/releases/latest'),
+  };
+
+  Uri releasesUri({required int page, required int perPage}) => Uri.https(
+    apiHost,
+    switch (this) {
+      github => '/repos/$repository/releases',
+      cnb => '/$repository/-/releases',
+    },
+    {'per_page': '$perPage', 'page': '$page'},
   );
+
+  Uri releasePageUri(String tag) => switch (this) {
+    github => Uri.https(webHost, '/$repository/releases/tag/$tag'),
+    cnb => Uri.https(webHost, '/$repository/-/releases/tag/$tag'),
+  };
+
+  Uri assetUri(String tag, String name) => switch (this) {
+    github => Uri.https(webHost, '/$repository/releases/download/$tag/$name'),
+    cnb => Uri.https(webHost, '/$repository/-/releases/download/$tag/$name'),
+  };
+}
+
+/// The host that answered the last check; downloads and pages follow it.
+ReleaseHost _activeReleaseHost = ReleaseHost.github;
+ReleaseHost get activeReleaseHost => _activeReleaseHost;
+
+/// Kept public so a download started from a cached version check follows the
+/// host that answered it.
+void setActiveReleaseHost(ReleaseHost host) => _activeReleaseHost = host;
+
+Future<bool> openReleasePage(String tag) {
+  return launchReleasePage(activeReleaseHost.releasePageUri(tag));
 }
 
 Uri releaseAssetUri(String tag, String name) {
-  return Uri.https('github.com', '/$repository/releases/download/$tag/$name');
+  return activeReleaseHost.assetUri(tag, name);
 }
 
 Future<String> fileSha256(String path) {

@@ -257,7 +257,7 @@ class AppSidebarContainer extends ConsumerWidget {
             flex: 1,
             child: Padding(
               padding: const EdgeInsetsDirectional.only(start: 1),
-              child: ClipRRect(
+              child: ClipRSuperellipse(
                 borderRadius: const BorderRadius.horizontal(
                   left: Radius.circular(14),
                 ),

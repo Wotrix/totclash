@@ -68,10 +68,19 @@ def main():
         "xxhdpi": 144,
         "xxxhdpi": 192,
     }
+    # Android TV asks for a larger launcher icon at each density.
+    tv_mipmap_sizes = {
+        "mdpi": 80,
+        "hdpi": 120,
+        "xhdpi": 160,
+        "xxhdpi": 240,
+        "xxxhdpi": 320,
+    }
     for folder, size in mipmap_sizes.items():
         base = ROOT / f"android/app/src/main/res/mipmap-{folder}"
         save_webp(image, base / "ic_launcher.webp", size)
         save_webp(image, base / "ic_launcher_round.webp", size)
+    for folder, size in tv_mipmap_sizes.items():
         tv_base = ROOT / f"android/app/src/main/res/mipmap-television-{folder}"
         save_webp(image, tv_base / "ic_launcher.webp", size)
 

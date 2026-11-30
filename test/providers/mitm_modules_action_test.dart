@@ -31,7 +31,7 @@ void main() {
     loadAppLocalizations(const Locale('en'));
     globalState.packageInfo = PackageInfo(
       appName: 'TotClash',
-      packageName: 'com.totclash.app',
+      packageName: 'com.example.app',
       version: '1.0.0',
       buildNumber: '1',
     );

@@ -1,4 +1,5 @@
-import 'package:tot_clash/common/common.dart';
+import 'package:tot_clash/common/country.dart';
+import 'package:tot_clash/common/flag_codes.dart';
 import 'package:tot_clash/ui/fonts.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
