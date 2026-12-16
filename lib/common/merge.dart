@@ -63,6 +63,16 @@ Map<String, dynamic> applyConfigMerge(
       result[key] = value;
       continue;
     }
+    if (key == 'rules' && value is List && value.isNotEmpty) {
+      // A merged rule is meant to take the traffic it names before the
+      // profile's own rules reach it, and a profile usually ends in MATCH.
+      final existing = result['rules'];
+      final profileRules = existing is List
+          ? existing.map((rule) => rule.toString()).toList()
+          : const <String>[];
+      result[key] = [...value.map((rule) => rule.toString()), ...profileRules];
+      continue;
+    }
     result[key] = result.containsKey(key) ? _deepMerge(existing, value) : value;
   }
   return result;

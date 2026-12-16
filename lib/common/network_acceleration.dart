@@ -645,6 +645,22 @@ final accelerationServices = <AccelerationService>[
 
 const defaultAccelerationTarget = 'PROXY';
 
+/// A rule whose target group is missing makes the Core reject the whole rule
+/// list, so a saved name that the current profile no longer offers falls back
+/// to the first group it does.
+String resolveAccelerationTarget(String target, Iterable<String> groups) {
+  final name = target.trim();
+  final available = [
+    for (final group in groups)
+      if (group.trim().isNotEmpty) group.trim(),
+  ];
+  if (available.isEmpty) {
+    return name.isEmpty ? defaultAccelerationTarget : name;
+  }
+  if (name.isNotEmpty && available.contains(name)) return name;
+  return available.first;
+}
+
 List<AccelerationPreset> accelerationPresetsOf(AccelerationCategory category) =>
     switch (category) {
       AccelerationCategory.platform => accelerationPlatformPresets,

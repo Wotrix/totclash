@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:tot_clash/common/common.dart';
-import 'package:tot_clash/common/service_probe.dart';
-import 'package:tot_clash/core/controller.dart';
-import 'package:tot_clash/core/interface.dart';
+import 'package:tot_clash/core/service_probe.dart';
+import 'package:tot_clash/core/core.dart';
 import 'package:tot_clash/enum/enum.dart';
 import 'package:tot_clash/models/models.dart';
 import 'package:tot_clash/providers/app.dart';
@@ -19,6 +18,7 @@ import 'package:tot_clash/views/dashboard/layout.dart';
 import 'package:tot_clash/views/dashboard/widget_registry.dart';
 import 'package:tot_clash/views/dashboard/widgets/card.dart';
 import 'package:tot_clash/views/dashboard/widgets/service_status.dart';
+import 'package:tot_clash/views/dashboard/widgets/service_status_sheet.dart';
 import 'package:tot_clash/widgets/widgets.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -26,11 +26,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../helpers/core_mocks.dart';
 import '../../helpers/glyph_finders.dart';
 import '../../helpers/test_app.dart';
 import '../../helpers/host_scaffold.dart';
 
-class _MockCore extends Mock implements CoreHandlerInterface {}
+ServiceItem _serviceItemDto(ServiceCheckItem item) => ServiceItem(
+  name: item.name,
+  status: item.status,
+  region: item.region,
+  ip: item.ip,
+  delay: item.delay,
+  chains: item.chains,
+  checkedAt: item.checkedAt,
+  stamp: RouteStampDto(epoch: item.coreEpoch, version: item.routeVersion),
+);
+
+OutboundIp _outboundIpDto(OutboundIpResult result) => OutboundIp(
+  url: result.url,
+  body: result.body,
+  delay: result.delay,
+  chains: result.chains,
+  error: result.error,
+  stamp: RouteStampDto(epoch: result.coreEpoch, version: result.routeVersion),
+);
 
 ServiceCheckItem _item(
   String name,
@@ -57,32 +76,31 @@ OutboundIpResult _address(String ip, String country) => OutboundIpResult(
   routeVersion: 1,
 );
 
-/// Rows draw the country as a flag image, so a row's country is the code its
-/// flag carries rather than the regional-indicator text it used to spell.
-List<String> flagsIn(WidgetTester tester, Finder scope) => tester
-    .widgetList<CountryFlag>(
-      find.descendant(of: scope, matching: find.byType(CountryFlag)),
-    )
-    .map((flag) => flag.code)
-    .toList();
-
 void main() {
-  setUpAll(() {
-    registerFallbackValue(const ServiceCheckParams(timeout: 0));
-    registerFallbackValue(const OutboundIpParams(timeout: 0));
-  });
+  late CoreMocks mocks;
 
-  late _MockCore core;
-
-  setUp(() => core = _MockCore());
+  setUp(() => mocks = coreMocks());
 
   void answer(
     FutureOr<List<ServiceCheckItem>> Function(ServiceCheckParams params) check,
   ) {
-    when(() => core.serviceCheck(any())).thenAnswer(
-      (invocation) async =>
-          check(invocation.positionalArguments.single as ServiceCheckParams),
-    );
+    when(
+      () => mocks.api.checkServices(
+        any(),
+        any(),
+        timeout: any(named: 'timeout'),
+        guard: any(named: 'guard'),
+      ),
+    ).thenAnswer((invocation) async {
+      final items = await check(
+        ServiceCheckParams(
+          proxyName: invocation.positionalArguments[0] as String,
+          names: invocation.positionalArguments[1] as List<String>,
+          timeout: invocation.namedArguments[#timeout] as int,
+        ),
+      );
+      return items.map(_serviceItemDto).toList();
+    });
   }
 
   Widget app({
@@ -95,10 +113,23 @@ void main() {
     Widget body = const ServiceStatusCard(),
     IpQuality? ipQuality,
   }) {
-    when(() => core.outboundIp(any())).thenAnswer((invocation) async {
-      if (outboundIp == null) return Completer<OutboundIpResult>().future;
-      return outboundIp(
-        invocation.positionalArguments.single as OutboundIpParams,
+    when(
+      () => mocks.api.outboundIp(
+        any(),
+        any(),
+        timeout: any(named: 'timeout'),
+        guard: any(named: 'guard'),
+      ),
+    ).thenAnswer((invocation) async {
+      if (outboundIp == null) return Completer<OutboundIp>().future;
+      return _outboundIpDto(
+        await outboundIp(
+          OutboundIpParams(
+            proxyName: invocation.positionalArguments[0] as String,
+            urls: invocation.positionalArguments[1] as List<String>,
+            timeout: invocation.namedArguments[#timeout] as int,
+          ),
+        ),
       );
     });
     return TestApp(
@@ -117,7 +148,7 @@ void main() {
             live: true,
           ),
         ),
-        coreHandlerProvider.overrideWithValue(CoreController.scoped(core)),
+        coreHandlerProvider.overrideWithValue(mocks.controller),
         ipQualityProvider.overrideWith(
           (_, _) => ipQuality != null
               ? Future.value(ipQuality)
@@ -421,7 +452,10 @@ void main() {
         find.descendant(of: sheet, matching: find.text('203.0.113.7')),
         findsWidgets,
       );
-      expect(flagsIn(tester, sheet), contains('US'));
+      expect(
+        find.descendant(of: sheet, matching: find.text('\u{1F1FA}\u{1F1F8}')),
+        findsWidgets,
+      );
       expect(
         find.descendant(of: sheet, matching: find.text('HK-01')),
         findsNothing,
@@ -463,8 +497,16 @@ void main() {
 
   const quality = IpQuality(
     ip: '203.0.113.7',
-    source: IpQualitySource.ipApiIs,
     type: IpType.residential,
+    reports: [
+      IpSourceReport(
+        source: IpQualitySource.ipApiIs,
+        vpn: false,
+        proxy: false,
+        tor: false,
+        abuser: false,
+      ),
+    ],
     organization: 'Example Broadband',
     asn: 64500,
   );
@@ -537,7 +579,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(ServiceStatusCard));
       await tester.pumpAndSettle();
-      await tester.tap(find.byType(CountryFlag).first);
+      await tester.tap(find.text('\u{1F1FA}\u{1F1F8}').first);
       await tester.pump();
       await tester.pump(commonDuration * 2);
       final height = tester
@@ -597,10 +639,7 @@ void main() {
           find.descendant(of: sheet, matching: find.text(text));
 
       expect(inSheet('198.51.100.9'), findsOneWidget);
-      expect(
-        flagsIn(tester, sheet).where((code) => code == 'US'),
-        hasLength(1),
-      );
+      expect(inSheet('\u{1F1FA}\u{1F1F8}'), findsOneWidget);
       expect(inSheet('203.0.113.7'), findsWidgets);
       expect(outboundIps, ['HK-01']);
     },
@@ -618,7 +657,10 @@ void main() {
       find.descendant(of: sheet, matching: find.text('HK-01')),
       findsWidgets,
     );
-    expect(flagsIn(tester, sheet), contains('JP'));
+    expect(
+      find.descendant(of: sheet, matching: find.text('\u{1F1EF}\u{1F1F5}')),
+      findsWidgets,
+    );
   });
 
   testWidgets('tapping the card lists every service in a sheet', (

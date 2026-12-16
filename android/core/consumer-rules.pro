@@ -1,2 +1,3 @@
--keep class go.** { *; }
 -keep class com.totclash.app.core.mobile.** { *; }
+-keep class com.totclash.app.core.FrameReceiver { *; }
+-keep class com.totclash.app.core.PlatformHost { *; }

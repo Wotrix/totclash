@@ -1,12 +1,17 @@
 import 'dart:async';
 
-import 'package:tot_clash/common/common.dart';
 import 'package:tot_clash/enum/enum.dart';
 import 'package:tot_clash/models/models.dart';
-import 'package:tot_clash/widgets/widgets.dart';
+import 'package:tot_clash/ui/ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'app_localizations.dart';
+import 'context.dart';
+import 'input_limits.dart';
+import 'print.dart';
+import 'string.dart';
 
 class Dialogs {
   Dialogs._();
@@ -182,6 +187,7 @@ class Dialogs {
         title: title,
         value: value,
         labelText: appLocalizations.url,
+        keyboardType: TextInputType.url,
         inputFormatters: TextInputLimits.limit(TextInputLimits.url),
         validator: (value) {
           if (value == null || value.isEmpty) {

@@ -62,6 +62,11 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
         ref.read(setupActionProvider.notifier).syncSuspend();
       }
     });
+    ref.listenManual(ignoredInboundsProvider, (_, next) {
+      if (next != null) {
+        _showIgnoredInbounds(next);
+      }
+    });
     if (system.isMacOS && !safeModeBuild) {
       unawaited(restoreLegacySystemDns());
     }
@@ -71,6 +76,23 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  void _showIgnoredInbounds(IgnoredInboundsNotice notice) {
+    dialogs.showBanner(
+      currentAppLocalizations.ignoredInbounds(notice.count),
+      level: BannerLevel.warning,
+      onTap: () => _editProfile(notice.profileId),
+    );
+  }
+
+  void _editProfile(int profileId) {
+    final context = rootNavigatorKey.currentContext;
+    final profile = ref.read(profilesProvider).getProfile(profileId);
+    if (context == null || profile == null) {
+      return;
+    }
+    unawaited(navigationPort?.editProfile(context, profile));
   }
 
   void _updateVisible(AppLifecycleState? state) {
@@ -88,7 +110,7 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
     if (state == AppLifecycleState.resumed) {
       unawaited(ref.read(locationPermissionsProvider.notifier).refresh());
       // A certificate removed meanwhile stops decryption before the next start.
-      if (rsFeature && ref.read(patchClashConfigProvider).mitm.enable) {
+      if (ref.read(patchClashConfigProvider).mitm.enable) {
         unawaited(ref.read(mitmTrustStateProvider.notifier).refresh());
       }
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -186,6 +208,28 @@ class _Sidebar extends ConsumerWidget {
   }
 }
 
+class _SidePaddingRemoved extends StatelessWidget {
+  const _SidePaddingRemoved({
+    required this.left,
+    required this.right,
+    required this.child,
+  });
+
+  final bool left;
+  final bool right;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return MediaQuery.removePadding(
+      context: context,
+      removeLeft: left,
+      removeRight: right,
+      child: child,
+    );
+  }
+}
+
 class AppSidebarContainer extends ConsumerWidget {
   final Widget child;
 
@@ -223,6 +267,7 @@ class AppSidebarContainer extends ConsumerWidget {
     final viewMode = navigationState.viewMode;
     final currentIndex = navigationState.currentIndex;
     final backdropOpacity = ref.watch(windowBlurProvider);
+    final page = SurfaceLevel.page.colorOf(context.colorScheme);
     final chrome = context.colorScheme.chromeSurface;
     void onSelected(int index) {
       _handleToPage(ref, navigationItems[index].label);
@@ -231,7 +276,7 @@ class AppSidebarContainer extends ConsumerWidget {
     final hasSidebar = viewMode != ViewMode.mobile;
     final isLtr = Directionality.of(context) == TextDirection.ltr;
     return Container(
-      color: backdropOpacity != null ? Colors.transparent : chrome,
+      color: backdropOpacity != null ? Colors.transparent : page,
       child: Row(
         children: [
           AnimatedVisibility.sidebar(
@@ -240,10 +285,10 @@ class AppSidebarContainer extends ConsumerWidget {
               color: backdropOpacity != null
                   ? chrome.withValues(alpha: backdropOpacity)
                   : chrome,
-              child: MediaQuery.removePadding(
-                context: context,
-                removeLeft: !isLtr,
-                removeRight: isLtr,
+              shape: BorderDirectional(end: Divider.createBorderSide(context)),
+              child: _SidePaddingRemoved(
+                left: !isLtr,
+                right: isLtr,
                 child: _Sidebar(
                   items: navigationItems,
                   currentIndex: currentIndex,
@@ -255,23 +300,16 @@ class AppSidebarContainer extends ConsumerWidget {
           ),
           Expanded(
             flex: 1,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(start: 1),
-              child: ClipRSuperellipse(
-                borderRadius: const BorderRadius.horizontal(
-                  left: Radius.circular(14),
-                ),
-                child: LayoutBuilder(
-                  builder: (_, constraints) {
-                    _updateSideBarWidth(ref, constraints.maxWidth);
-                    return MediaQuery.removePadding(
-                      context: context,
-                      removeLeft: hasSidebar && isLtr,
-                      removeRight: hasSidebar && !isLtr,
-                      child: child,
-                    );
-                  },
-                ),
+            child: ClipRect(
+              child: LayoutBuilder(
+                builder: (_, constraints) {
+                  _updateSideBarWidth(ref, constraints.maxWidth);
+                  return _SidePaddingRemoved(
+                    left: hasSidebar && isLtr,
+                    right: hasSidebar && !isLtr,
+                    child: child,
+                  );
+                },
               ),
             ),
           ),

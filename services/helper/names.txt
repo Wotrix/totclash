@@ -1,0 +1,5 @@
+HELPER_SERVICE_NAME=TotClashHelperService
+HELPER_PORT_KEY=SYSTEM\CurrentControlSet\Services\TotClashHelperService\Runtime
+HELPER_PORT_VALUE=Port
+HELPER_UNIT_PATH=/etc/systemd/system/totclash-helper.service
+HELPER_SOCKET_PATH=/run/totclash/helper.sock

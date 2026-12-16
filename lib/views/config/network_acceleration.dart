@@ -5,7 +5,7 @@ import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
 import 'package:tot_clash/common/common.dart';
-import 'package:tot_clash/common/service_probe.dart';
+import 'package:tot_clash/core/service_probe.dart';
 import 'package:tot_clash/enum/enum.dart';
 import 'package:tot_clash/models/models.dart';
 import 'package:tot_clash/providers/providers.dart';
@@ -191,7 +191,10 @@ class _NetworkAccelerationViewState
         _enabled
           ..clear()
           ..addAll(prefs.selected ?? state.enabledIds);
-        _target = state.target;
+        _target = resolveAccelerationTarget(
+          state.target,
+          ref.read(groupsProvider).map((group) => group.name),
+        );
         _mode = state.mode;
         _appliedAt = state.appliedAt;
         _applied = (
@@ -384,7 +387,11 @@ class _NetworkAccelerationViewState
       return;
     }
     final appLocalizations = context.appLocalizations;
-    final count = _ruleCount;
+    final target = resolveAccelerationTarget(
+      _normalizedTarget,
+      ref.read(groupsProvider).map((group) => group.name),
+    );
+    final count = accelerationRules(_enabled, target: target, mode: _mode).length;
     setState(() => _applying = true);
     _showStarting();
     final startedAt = DateTime.now();
@@ -394,7 +401,7 @@ class _NetworkAccelerationViewState
           .safeRun(() async {
             await saveAccelerationRules(
               _enabled,
-              target: _normalizedTarget,
+              target: target,
               mode: _mode,
             );
             ref
@@ -418,9 +425,10 @@ class _NetworkAccelerationViewState
       if (mounted) {
         setState(() => _applying = false);
         if (applied == true) {
+          _target = target;
           _applied = (
             ids: {..._enabled},
-            target: _normalizedTarget,
+            target: target,
             mode: _mode,
           );
           _appliedAt = DateTime.now();
@@ -429,7 +437,7 @@ class _NetworkAccelerationViewState
         _persistPrefs();
         if (applied == true) {
           _log(
-            '${autoStarted ? '自动' : ''}加速已启动：$count 条规则 → $_normalizedTarget（${_mode.name}）',
+            '${autoStarted ? '自动' : ''}加速已启动：$count 条规则 → $target（${_mode.name}）',
           );
           _showToast(appLocalizations.accelerationApplied);
         } else {
@@ -537,14 +545,12 @@ class _NetworkAccelerationViewState
         () async {
           var value = -1;
           try {
-            final delay = await core.testDelay(
-              TestDelayParams(
-                proxyName: node,
-                testUrl: service.probeAddress,
-                timeout: _probeTimeout,
-              ),
+            final delay = await core.api.testDelay(
+              node,
+              url: service.probeAddress,
+              timeout: _probeTimeout,
             );
-            value = delay.value ?? -1;
+            value = delay.value;
           } catch (_) {
             value = -1;
           }
@@ -1695,17 +1701,14 @@ class _NetworkCheckPanelState extends ConsumerState<_NetworkCheckPanel> {
           }
           final result = await ref
               .read(coreHandlerProvider)
+              .api
               .testDelay(
-                TestDelayParams(
-                  proxyName: node,
-                  testUrl: 'https://www.google.com/generate_204',
-                  timeout: _timeout.inMilliseconds,
-                ),
+                node,
+                url: 'https://www.google.com/generate_204',
+                timeout: _timeout.inMilliseconds,
               );
           delay = result.value;
-          detail = delay == null || delay < 0
-              ? appLocalizations.timeout
-              : '$delay ms';
+          detail = delay < 0 ? appLocalizations.timeout : '$delay ms';
           break;
         case 'outbound':
           final node = _node;

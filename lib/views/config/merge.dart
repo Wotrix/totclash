@@ -26,15 +26,13 @@ class MergeConfigView extends ConsumerWidget {
             await appPath.mergeConfigPath,
             ifMissing: mergeConfigTemplate,
           ),
-          onSave: (context, _, content) async {
+          onSave: (title, content) async {
             final file = File(await appPath.mergeConfigPath);
             await file.writeAsStringAtomically(await content.readText());
             ref
                 .read(setupActionProvider.notifier)
                 .applyProfileDebounce(silence: true);
-            if (context.mounted) {
-              Navigator.of(context).pop();
-            }
+            return const EditorSaved();
           },
         ),
       ),

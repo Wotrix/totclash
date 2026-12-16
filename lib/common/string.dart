@@ -2,17 +2,19 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-import 'package:tot_clash/common/common.dart';
 import 'package:tot_clash/enum/enum.dart';
 
 import 'dart:math';
+
+import 'constant.dart';
+import 'input_limits.dart';
+import 'print.dart';
 
 extension StringExtension on String {
   bool get isUrl => webUri != null;
 
   Uri? get webUri {
-    final cleaned = _cleanPastedUrl();
-    final uri = Uri.tryParse(cleaned) ?? _parseWithBareAtInUserInfo(cleaned);
+    final uri = Uri.tryParse(this) ?? _parseWithBareAtInUserInfo(this);
     return uri != null &&
             (uri.scheme == 'http' ||
                 uri.scheme == 'https' ||
@@ -20,26 +22,6 @@ extension StringExtension on String {
             uri.host.isNotEmpty
         ? uri
         : null;
-  }
-
-  String _cleanPastedUrl() {
-    var value = trim();
-    // Browser/IM copies often add zero-width characters and trailing punctuation.
-    value = value.replaceAll(
-      RegExp(r'[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]'),
-      '',
-    );
-    while (value.isNotEmpty &&
-        (value.endsWith(')') ||
-            value.endsWith(']') ||
-            value.endsWith('}') ||
-            value.endsWith(',') ||
-            value.endsWith(';') ||
-            value.endsWith('。') ||
-            value.endsWith('，'))) {
-      value = value.substring(0, value.length - 1).trimRight();
-    }
-    return value;
   }
 
   bool get isShareLink {
@@ -58,28 +40,16 @@ extension StringExtension on String {
     return parts.length > 1 ? parts : this;
   }
 
-  int compareToLower(String other) {
-    return toLowerCase().compareTo(other.toLowerCase());
-  }
-
-  String safeSubstring(int start, [int? end]) {
-    if (isEmpty) return '';
-    final safeStart = start.clamp(0, length);
-    if (end == null) {
-      return substring(safeStart);
+  String get countryFlagEmoji {
+    final code = toUpperCase();
+    if (!RegExp(r'^[A-Z]{2}$').hasMatch(code)) {
+      return this;
     }
-    final safeEnd = end.clamp(safeStart, length);
-    return substring(safeStart, safeEnd);
-  }
-
-  List<int> get encodeUtf16LeWithBom {
-    final byteData = ByteData(length * 2);
-    final bom = [0xFF, 0xFE];
-    for (int i = 0; i < length; i++) {
-      final int charCode = codeUnitAt(i);
-      byteData.setUint16(i * 2, charCode, Endian.little);
-    }
-    return bom + byteData.buffer.asUint8List();
+    const regionalIndicatorA = 0x1F1E6;
+    return String.fromCharCodes([
+      code.codeUnitAt(0) - 0x41 + regionalIndicatorA,
+      code.codeUnitAt(1) - 0x41 + regionalIndicatorA,
+    ]);
   }
 
   Uint8List? get getBase64 {
@@ -120,15 +90,6 @@ extension StringExtension on String {
   String toMd5() {
     final bytes = utf8.encode(this);
     return md5.convert(bytes).toString();
-  }
-
-  Future<T> decodeJson<T>() async {
-    const thresholdLimit = 51200;
-    if (length < thresholdLimit) {
-      return json.decode(this);
-    } else {
-      return decodeJSONTask<T>(this);
-    }
   }
 
   String? get value {

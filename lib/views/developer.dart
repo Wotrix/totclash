@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:tot_clash/common/common.dart';
-import 'package:tot_clash/enum/enum.dart';
 import 'package:tot_clash/models/common.dart';
 import 'package:tot_clash/providers/action.dart';
 import 'package:tot_clash/providers/app.dart';
@@ -63,12 +62,9 @@ class DeveloperView extends ConsumerWidget {
         if (selfUpdateAsset != null)
           ListItem(
             title: Text(appLocalizations.updateDownloadTest),
-            onTap: () {
-              if (ref.read(loadingProvider(LoadingTag.checkUpdate))) return;
-              unawaited(
-                ref.read(commonActionProvider.notifier).testUpdateDownload(),
-              );
-            },
+            onTap: () => unawaited(
+              ref.read(updateActionProvider.notifier).testDownload(),
+            ),
           ),
         ListItem(
           title: Text(appLocalizations.liveStatusTest),

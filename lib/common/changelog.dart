@@ -4,7 +4,7 @@ import 'package:tot_clash/enum/enum.dart';
 import 'package:tot_clash/l10n/l10n.dart';
 import 'package:tot_clash/models/changelog.dart';
 
-import 'common.dart';
+import 'print.dart';
 
 const releaseChangelogJsonMarker = '<!-- totclash:changelog:json';
 

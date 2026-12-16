@@ -18,14 +18,15 @@ import com.totclash.app.common.startForeground
 import com.totclash.app.common.toPendingIntent
 import com.totclash.app.service.R
 import com.totclash.app.service.ServiceConfig
-import com.totclash.app.service.SpeedTextReader
+import com.totclash.app.service.idleSpeedText
+import com.totclash.app.service.speedTexts
 import com.totclash.app.service.models.NotificationParams
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
@@ -37,23 +38,21 @@ private data class ExtendedNotificationParams(
     val contentText: String,
 )
 
+private fun NotificationParams.extended(speedText: String) = ExtendedNotificationParams(
+    title,
+    stopText,
+    showStopAction,
+    speedText,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
 internal class NotificationModule(
     private val service: Service,
     private val scope: CoroutineScope,
 ) : ServiceModule {
-    private val speedTexts = SpeedTextReader()
-
-    private val NotificationParams.extended: ExtendedNotificationParams
-        get() = ExtendedNotificationParams(
-            title,
-            stopText,
-            showStopAction,
-            speedTexts.read(onlyStatisticsProxy),
-        )
-
     override fun start() {
         service.ensureNotificationChannel()
-        update(ServiceConfig.notificationParams.value.extended)
+        update(ServiceConfig.notificationParams.value.extended(idleSpeedText))
         scope.launch {
             // Some ROMs, vivo's among them, drop updates posted behind the
             // keyguard, so unlocking restarts the loop to post once more.
@@ -69,17 +68,12 @@ internal class NotificationModule(
                 emit(isScreenOn())
             }.collectLatest { screenOn ->
                 if (!screenOn) return@collectLatest
-                combine(
-                    flow {
-                        while (true) {
-                            delay(1_000)
-                            emit(Unit)
-                        }
-                    },
-                    ServiceConfig.notificationParams,
-                ) { _, params ->
-                    params.extended
-                }.distinctUntilChanged()
+                val params = ServiceConfig.notificationParams
+                params.map { it.onlyStatisticsProxy }
+                    .distinctUntilChanged()
+                    .flatMapLatest(::speedTexts)
+                    .combine(params) { speedText, current -> current.extended(speedText) }
+                    .distinctUntilChanged()
                     .collect(::update)
             }
         }

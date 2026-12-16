@@ -39,7 +39,7 @@ void main() {
     expect(result['hosts'], {'new.example': '192.0.2.2'});
   });
 
-  test('lists and scalars replace the profile value', () {
+  test('lists and scalars replace the profile value, rules go first', () {
     final result = applyConfigMerge(
       {
         'rules': ['a'],
@@ -50,7 +50,7 @@ void main() {
         'mode': 'direct',
       },
     );
-    expect(result['rules'], ['b']);
+    expect(result['rules'], ['b', 'a']);
     expect(result['mode'], 'direct');
   });
 }

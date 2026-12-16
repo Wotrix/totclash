@@ -93,10 +93,14 @@ class AccelerationSettingsPanel extends StatelessWidget {
             segments: [
               (AccelerationMode.hosts, 'Hosts'),
               (AccelerationMode.dnsIntercept, 'DNSIntercept'),
-              (AccelerationMode.pac, 'PAC'),
+              // Process rules name desktop executables; a phone has no process
+              // list the Core matches, so the mode is not offered there.
+              if (system.isDesktop) (AccelerationMode.pac, 'PAC'),
               (AccelerationMode.system, 'System'),
             ],
-            value: mode,
+            value: mode == AccelerationMode.pac && !system.isDesktop
+                ? AccelerationMode.hosts
+                : mode,
             onChanged: onModeChanged,
           ),
           const SizedBox(height: 7),
