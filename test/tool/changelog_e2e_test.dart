@@ -69,7 +69,10 @@ void main() {
     git(['checkout', '--quiet', '--orphan', 'frozen-history']);
     commit('chore: optimize commented policy');
     git(['tag', 'v0.8.96']);
-    final builder = ChangelogBuilder(Git(workingDirectory: repo.path));
+    final builder = ChangelogBuilder(
+      Git(workingDirectory: repo.path),
+      boundary: 'v0.8.96',
+    );
     expect(builder.build().changelog.versions, isEmpty);
 
     commit('fix: new release fix');

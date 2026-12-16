@@ -8,7 +8,7 @@ import 'render.dart';
 
 /// Versions up to and including this tag are frozen: they predate the
 /// structured pipeline and are kept verbatim at the bottom of `CHANGELOG.md`.
-const frozenBoundaryTag = 'v0.8.96';
+const frozenBoundaryTag = 'v0.1.1';
 
 const changelogDataPath = 'changelog.json';
 
@@ -45,18 +45,9 @@ class ChangelogBuildResult {
 }
 
 /// The tag whose history predates the structured changelog. A fork that does
-/// not carry upstream's history lacks that tag; the newest release tag below
-/// it plays the same role, and with none the whole history counts.
-String? resolveBoundaryTag(Git git, String boundary) {
-  if (git.tagExists(boundary)) return boundary;
-  final limit = VersionTag.tryParse(boundary);
-  if (limit == null) return null;
-  final below = git
-      .versionTags()
-      .where((tag) => tag.compareTo(limit) < 0)
-      .toList();
-  return below.isEmpty ? null : below.first.name;
-}
+/// not carry it counts its whole history instead.
+String? resolveBoundaryTag(Git git, String boundary) =>
+    git.tagExists(boundary) ? boundary : null;
 
 class ChangelogBuilder {
   ChangelogBuilder(this.git, {this.boundary = frozenBoundaryTag});
