@@ -72,13 +72,10 @@ class Request {
   /// agent, so each refusal is retried as the client names it does serve.
   Future<Response<T>> _download<T>(String url, ResponseType responseType) {
     final target = downloadTarget(url);
-    return firstAccepted(
-      downloadUserAgents(_preferredUserAgent),
-      (candidate) {
-        _attemptUserAgent = candidate;
-        return _fetch<T>(target, responseType);
-      },
-    );
+    return firstAccepted(downloadUserAgents(_preferredUserAgent), (candidate) {
+      _attemptUserAgent = candidate;
+      return _fetch<T>(target, responseType);
+    });
   }
 
   /// Null until the app has attached, when the client names a server is known
@@ -485,7 +482,6 @@ String? _tryDecodeComponent(String value) {
 }
 
 String _decodeUserInfo(String value) => _tryDecodeComponent(value) ?? value;
-
 
 /// The app's own user agent first, then each client name a subscription server
 /// is more likely to serve.

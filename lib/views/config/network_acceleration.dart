@@ -391,7 +391,11 @@ class _NetworkAccelerationViewState
       _normalizedTarget,
       ref.read(groupsProvider).map((group) => group.name),
     );
-    final count = accelerationRules(_enabled, target: target, mode: _mode).length;
+    final count = accelerationRules(
+      _enabled,
+      target: target,
+      mode: _mode,
+    ).length;
     setState(() => _applying = true);
     _showStarting();
     final startedAt = DateTime.now();
@@ -399,11 +403,7 @@ class _NetworkAccelerationViewState
     try {
       applied = await globalState
           .safeRun(() async {
-            await saveAccelerationRules(
-              _enabled,
-              target: target,
-              mode: _mode,
-            );
+            await saveAccelerationRules(_enabled, target: target, mode: _mode);
             ref
                 .read(setupActionProvider.notifier)
                 .applyProfileDebounce(silence: true);
@@ -426,11 +426,7 @@ class _NetworkAccelerationViewState
         setState(() => _applying = false);
         if (applied == true) {
           _target = target;
-          _applied = (
-            ids: {..._enabled},
-            target: target,
-            mode: _mode,
-          );
+          _applied = (ids: {..._enabled}, target: target, mode: _mode);
           _appliedAt = DateTime.now();
         }
         _syncTicker();

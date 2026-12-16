@@ -80,18 +80,8 @@ devtools_options.yaml
 .fvm/
 .fvmrc
 /coverage/lcov.info
-<<<<<<< C:\Users\Wotrix\AppData\Local\Temp\tmpe0y6zuj9\o
-<<<<<<< C:\Users\Wotrix\AppData\Local\Temp\tmpnx1h175a\o
 
 # build artifacts
 artifacts/*.zip
 
 artifacts/*.apk
-||||||| C:\Users\Wotrix\AppData\Local\Temp\tmpnx1h175a\b
-=======
-
->>>>>>> C:\Users\Wotrix\AppData\Local\Temp\tmpnx1h175a\t
-||||||| C:\Users\Wotrix\AppData\Local\Temp\tmpe0y6zuj9\b
-=======
-
->>>>>>> C:\Users\Wotrix\AppData\Local\Temp\tmpe0y6zuj9\t
