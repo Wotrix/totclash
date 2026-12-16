@@ -516,7 +516,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get desc =>
-      'ClashMetaベースのマルチプラットフォーム対応プロキシクライアント。シンプルで使いやすく、オープンソースで広告もありません。';
+      'Concord コアベースのマルチプラットフォーム対応プロキシクライアント。シンプルで使いやすく、オープンソースで広告もありません。';
 
   @override
   String get startVpn => 'VPNを起動しています…';
@@ -1158,7 +1158,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ruleSetEmptyTip => 'ルールセットに使用できるエントリがありません';
 
   @override
-  String get ruleSetInvalidTip => 'この mrs ファイルを読み込めません';
+  String get ruleSetInvalidTip => 'このファイルはルールセットとして読み込めません';
 
   @override
   String get subscriptionInfo => 'サブスクリプション情報';
@@ -1340,7 +1340,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get disclaimerSoftwareContent =>
-      '本ソフトウェアは Clash.Meta（mihomo）コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。';
+      '本ソフトウェアは Concord コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。';
 
   @override
   String get disclaimerNoServiceStatement =>
@@ -1393,7 +1393,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get disclaimerLicenseContent =>
-      '本ソフトウェアは GPL-3.0 ライセンスのもとで公開されたオープンソースソフトウェアです。同ライセンスに従って実行、研究、改変、配布することができます。本ソフトウェアまたはその改変版を配布する場合は、同じく GPL-3.0 のもとでソースコードを提供し、元の著作権表示を保持する必要があります。\n\n本ソフトウェアに含まれるサードパーティコンポーネント（Clash.Meta コアを含む）は、それぞれのライセンスに従います。他者が改変または配布したバージョンにより生じた問題について、原作者は責任を負いません。';
+      '本ソフトウェアは GPL-3.0 ライセンスのもとで公開されたオープンソースソフトウェアです。同ライセンスに従って実行、研究、改変、配布することができます。本ソフトウェアまたはその改変版を配布する場合は、同じく GPL-3.0 のもとでソースコードを提供し、元の著作権表示を保持する必要があります。\n\n本ソフトウェアに含まれるサードパーティコンポーネント（Concord コアを含む）は、それぞれのライセンスに従います。他者が改変または配布したバージョンにより生じた問題について、原作者は責任を負いません。';
 
   @override
   String get disclaimerChangesTitle => '本声明の変更';
@@ -1752,11 +1752,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get memoryEstimateDesc => 'プロセスの常駐メモリからの推定値で、システムの表示とは異なる場合があります。';
 
   @override
-  String get memoryReleased => 'メモリを解放しました';
+  String get memoryReleased => 'メモリ解放を要求しました';
 
   @override
   String memoryReleasedSize(Object size) {
-    return '$size を解放しました';
+    return 'メモリ使用量が $size 減少しました';
   }
 
   @override
@@ -2428,7 +2428,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'Helper のコピー先ディレクトリ（Program Files 内の TotClashHelperService）が他のアカウントから変更可能なため、Helper サービスを登録できません。このディレクトリの権限を確認してからやり直してください。';
 
   @override
-  String get tunAuthorizationFailed => 'TUN の権限を取得できなかったため、オフにしました。';
+  String get tunAuthorizationFailed => 'TUN を承認できなかったため、今回の実行では TUN を使用しません。';
 
   @override
   String get sudoPasswordTitle => 'sudo のパスワードを入力';
@@ -3319,8 +3319,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get udpTimeout => 'UDP タイムアウト';
 
   @override
-  String get udpTimeoutDesc =>
-      'UDP タイムアウトは秒単位で、gvisor・system・mixed スタックでのみ有効です。';
+  String get udpTimeoutDesc => 'UDP タイムアウトは秒単位です。';
 
   @override
   String get dnsHijackDesc =>
@@ -5099,100 +5098,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mergeConfig => 'マージ';
-
-  @override
-  String get localNetworkDeniedTip =>
-      'ローカルネットワークの権限が拒否されたため gvisor スタックを使用します。LAN にはアクセスできません。';
-
-  @override
-  String get geodataLoader => 'Geo低メモリモード';
-
-  @override
-  String get ruleSetMixedTip => 'ルールセットにドメインと IP 範囲が混在しているため、種類を判別できません';
-
-  @override
-  String get stackMode => 'スタックモード';
-
-  @override
-  String get memoryCoreHeapInuse => '使用中のヒープ';
-
-  @override
-  String get memoryCoreHeapIdle => '未使用のヒープ';
-
-  @override
-  String get memoryCoreStack => 'ゴルーチンスタック';
-
-  @override
-  String get memoryCoreRuntime => 'ランタイムのオーバーヘッド';
-
-  @override
-  String get memoryAppResident => '常駐メモリ';
-
-  @override
-  String get memoryAppShared => 'アプリと共有';
-
-  @override
-  String get memoryEstimateSharedDesc =>
-      'コアはアプリと同じプロセスで動作します。コア分はランタイム統計から推定し、残りはアプリと共有メモリとして計上します。';
-
-  @override
-  String get sourceIp => '送信元IP';
-
-  @override
-  String get restartCoreTip => 'コアを再起動してもよろしいですか？';
-
-  @override
-  String get forceRestartCoreTip => 'コアを強制再起動してもよろしいですか？';
-
-  @override
-  String get ipQualityLevel => 'レベル';
-
-  @override
-  String get ipFlags => '検出';
-
-  @override
-  String get ipQualitySource => '採用したソース';
-
-  @override
-  String get congestionControllerDesc => 'TCP 輻輳制御は mips スタックでのみ有効です。';
-
-  @override
-  String get allowedIps => '許可する IP';
-
-  @override
-  String get ipQualityShort => '品質';
-
-  @override
-  String get totalDownload => 'ダウンロード量';
-
-  @override
-  String get totalUpload => 'アップロード量';
-
-  @override
-  String get editDashboard => 'ダッシュボードを編集';
-
-  @override
-  String customImportDroppedSubRules(num count, Object label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'カスタム設定はサブルールに対応していないため、SUB-RULE ルール $label 件を破棄しました',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get mitmSkipHttpRulePolicy =>
-      'URL-REGEX と USER-AGENT のルールは REJECT 系のポリシーのみ使えます';
-
-  @override
-  String get mitmSkipConditional => '条件付きの書き換えには対応していません';
-
-  @override
-  String get mitmSkipNotDownloaded => 'ファイルがまだダウンロードされていません';
-
-  @override
-  String get batchLineInputTip => '1 行に 1 項目';
 
   @override
   String get refresh => '更新';

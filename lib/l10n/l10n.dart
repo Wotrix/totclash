@@ -1089,7 +1089,7 @@ abstract class AppLocalizations {
   /// No description provided for @desc.
   ///
   /// In en, this message translates to:
-  /// **'A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.'**
+  /// **'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.'**
   String get desc;
 
   /// No description provided for @startVpn.
@@ -2331,7 +2331,7 @@ abstract class AppLocalizations {
   /// No description provided for @ruleSetInvalidTip.
   ///
   /// In en, this message translates to:
-  /// **'This mrs file cannot be read'**
+  /// **'This file cannot be read as a rule set'**
   String get ruleSetInvalidTip;
 
   /// No description provided for @subscriptionInfo.
@@ -2691,7 +2691,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerSoftwareContent.
   ///
   /// In en, this message translates to:
-  /// **'The Software is an open-source network proxy client built on the Clash.Meta (mihomo) core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.'**
+  /// **'The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.'**
   String get disclaimerSoftwareContent;
 
   /// No description provided for @disclaimerNoServiceStatement.
@@ -2781,7 +2781,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerLicenseContent.
   ///
   /// In en, this message translates to:
-  /// **'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Clash.Meta core, follow their own licenses. The original authors are not responsible for any problem arising from versions modified or distributed by others.'**
+  /// **'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Concord core, follow their own licenses. The original authors are not responsible for any problem arising from versions modified or distributed by others.'**
   String get disclaimerLicenseContent;
 
   /// No description provided for @disclaimerChangesTitle.
@@ -3477,13 +3477,13 @@ abstract class AppLocalizations {
   /// No description provided for @memoryReleased.
   ///
   /// In en, this message translates to:
-  /// **'Memory released'**
+  /// **'Memory release requested'**
   String get memoryReleased;
 
   /// No description provided for @memoryReleasedSize.
   ///
   /// In en, this message translates to:
-  /// **'Released {size}'**
+  /// **'Observed memory decrease of {size}'**
   String memoryReleasedSize(Object size);
 
   /// No description provided for @releaseMemoryFailed.
@@ -4677,7 +4677,7 @@ abstract class AppLocalizations {
   /// No description provided for @tunAuthorizationFailed.
   ///
   /// In en, this message translates to:
-  /// **'TUN could not be authorized, so it was turned off.'**
+  /// **'TUN could not be authorized, so it is not used in this run.'**
   String get tunAuthorizationFailed;
 
   /// No description provided for @sudoPasswordTitle.
@@ -6249,7 +6249,7 @@ abstract class AppLocalizations {
   /// No description provided for @udpTimeoutDesc.
   ///
   /// In en, this message translates to:
-  /// **'The UDP timeout is in seconds and works only with the gvisor, system and mixed stacks.'**
+  /// **'The UDP timeout is in seconds.'**
   String get udpTimeoutDesc;
 
   /// No description provided for @dnsHijackDesc.
@@ -9371,174 +9371,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Merge'**
   String get mergeConfig;
-
-  /// No description provided for @localNetworkDeniedTip.
-  ///
-  /// In en, this message translates to:
-  /// **'Local network permission denied: using the gvisor stack, LAN is unreachable.'**
-  String get localNetworkDeniedTip;
-
-  /// No description provided for @geodataLoader.
-  ///
-  /// In en, this message translates to:
-  /// **'Geo low-memory mode'**
-  String get geodataLoader;
-
-  /// No description provided for @ruleSetMixedTip.
-  ///
-  /// In en, this message translates to:
-  /// **'The rule set mixes domains and IP ranges, so its type cannot be told'**
-  String get ruleSetMixedTip;
-
-  /// No description provided for @stackMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Stack mode'**
-  String get stackMode;
-
-  /// No description provided for @memoryCoreHeapInuse.
-  ///
-  /// In en, this message translates to:
-  /// **'Heap in use'**
-  String get memoryCoreHeapInuse;
-
-  /// No description provided for @memoryCoreHeapIdle.
-  ///
-  /// In en, this message translates to:
-  /// **'Heap idle'**
-  String get memoryCoreHeapIdle;
-
-  /// No description provided for @memoryCoreStack.
-  ///
-  /// In en, this message translates to:
-  /// **'Goroutine stacks'**
-  String get memoryCoreStack;
-
-  /// No description provided for @memoryCoreRuntime.
-  ///
-  /// In en, this message translates to:
-  /// **'Runtime overhead'**
-  String get memoryCoreRuntime;
-
-  /// No description provided for @memoryAppResident.
-  ///
-  /// In en, this message translates to:
-  /// **'Resident memory'**
-  String get memoryAppResident;
-
-  /// No description provided for @memoryAppShared.
-  ///
-  /// In en, this message translates to:
-  /// **'App & shared'**
-  String get memoryAppShared;
-
-  /// No description provided for @memoryEstimateSharedDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'The Core runs inside the app process. Its share is estimated from runtime stats, and the rest counts as app and shared memory.'**
-  String get memoryEstimateSharedDesc;
-
-  /// No description provided for @sourceIp.
-  ///
-  /// In en, this message translates to:
-  /// **'Source IP'**
-  String get sourceIp;
-
-  /// No description provided for @restartCoreTip.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to restart the core?'**
-  String get restartCoreTip;
-
-  /// No description provided for @forceRestartCoreTip.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to force restart the core?'**
-  String get forceRestartCoreTip;
-
-  /// No description provided for @ipQualityLevel.
-  ///
-  /// In en, this message translates to:
-  /// **'Level'**
-  String get ipQualityLevel;
-
-  /// No description provided for @ipFlags.
-  ///
-  /// In en, this message translates to:
-  /// **'Flags'**
-  String get ipFlags;
-
-  /// No description provided for @ipQualitySource.
-  ///
-  /// In en, this message translates to:
-  /// **'Answered by'**
-  String get ipQualitySource;
-
-  /// No description provided for @congestionControllerDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'TCP congestion control works only with the mips stack.'**
-  String get congestionControllerDesc;
-
-  /// No description provided for @allowedIps.
-  ///
-  /// In en, this message translates to:
-  /// **'Allowed IPs'**
-  String get allowedIps;
-
-  /// No description provided for @ipQualityShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Quality'**
-  String get ipQualityShort;
-
-  /// No description provided for @totalDownload.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloaded'**
-  String get totalDownload;
-
-  /// No description provided for @totalUpload.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploaded'**
-  String get totalUpload;
-
-  /// No description provided for @editDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit dashboard'**
-  String get editDashboard;
-
-  /// No description provided for @customImportDroppedSubRules.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 SUB-RULE rule was dropped, since custom profiles do not support sub-rules} other{{label} SUB-RULE rules were dropped, since custom profiles do not support sub-rules}}'**
-  String customImportDroppedSubRules(num count, Object label);
-
-  /// No description provided for @mitmSkipHttpRulePolicy.
-  ///
-  /// In en, this message translates to:
-  /// **'URL-REGEX and USER-AGENT rules only take a REJECT policy'**
-  String get mitmSkipHttpRulePolicy;
-
-  /// No description provided for @mitmSkipConditional.
-  ///
-  /// In en, this message translates to:
-  /// **'Conditional rewrites are not supported'**
-  String get mitmSkipConditional;
-
-  /// No description provided for @mitmSkipNotDownloaded.
-  ///
-  /// In en, this message translates to:
-  /// **'Its file has not been downloaded'**
-  String get mitmSkipNotDownloaded;
-
-  /// No description provided for @batchLineInputTip.
-  ///
-  /// In en, this message translates to:
-  /// **'One item per line'**
-  String get batchLineInputTip;
 
   /// No description provided for @refresh.
   ///

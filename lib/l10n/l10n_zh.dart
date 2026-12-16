@@ -513,7 +513,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tabAnimation => '选项卡动画';
 
   @override
-  String get desc => '基于ClashMeta的多平台代理客户端，简单易用，开源无广告。';
+  String get desc => '基于 Concord 内核的多平台代理客户端，简单易用，开源无广告。';
 
   @override
   String get startVpn => '正在启动VPN…';
@@ -1155,7 +1155,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ruleSetEmptyTip => '规则集中没有可用的条目';
 
   @override
-  String get ruleSetInvalidTip => '无法读取该 mrs 文件';
+  String get ruleSetInvalidTip => '无法将该文件读作规则集';
 
   @override
   String get subscriptionInfo => '订阅信息';
@@ -1337,7 +1337,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get disclaimerSoftwareContent =>
-      '本软件是基于 Clash.Meta（mihomo）内核的开源网络代理客户端，仅提供配置管理、规则分流与流量转发等本地工具功能。';
+      '本软件是基于 Concord 内核的开源网络代理客户端，仅提供配置管理、规则分流与流量转发等本地工具功能。';
 
   @override
   String get disclaimerNoServiceStatement =>
@@ -1390,7 +1390,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get disclaimerLicenseContent =>
-      '本软件以 GPL-3.0 协议开源，你可以依该协议运行、研究、修改和分发本软件；分发本软件或其修改版本时，须同样以 GPL-3.0 协议提供源代码并保留原有的版权声明。\n\n本软件包含的第三方组件（包括 Clash.Meta 内核）分别遵循其各自的开源协议。基于本软件修改或分发的版本所产生的任何问题，与原作者无关。';
+      '本软件以 GPL-3.0 协议开源，你可以依该协议运行、研究、修改和分发本软件；分发本软件或其修改版本时，须同样以 GPL-3.0 协议提供源代码并保留原有的版权声明。\n\n本软件包含的第三方组件（包括 Concord 内核）分别遵循其各自的开源协议。基于本软件修改或分发的版本所产生的任何问题，与原作者无关。';
 
   @override
   String get disclaimerChangesTitle => '声明变更';
@@ -1745,11 +1745,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memoryEstimateDesc => '基于进程常驻内存估算，可能与系统显示的数值不同。';
 
   @override
-  String get memoryReleased => '内存已释放';
+  String get memoryReleased => '已请求释放内存';
 
   @override
   String memoryReleasedSize(Object size) {
-    return '已释放 $size';
+    return '观测到的内存下降为 $size';
   }
 
   @override
@@ -2414,7 +2414,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Helper 的副本目录（Program Files 下的 TotClashHelperService）可被其他账号修改，无法注册 Helper 服务。请检查该目录的权限后重试。';
 
   @override
-  String get tunAuthorizationFailed => '虚拟网卡授权失败，已关闭。';
+  String get tunAuthorizationFailed => '虚拟网卡授权失败，本次运行不使用虚拟网卡。';
 
   @override
   String get sudoPasswordTitle => '输入 sudo 密码';
@@ -2936,7 +2936,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ipAsn => 'ASN';
 
   @override
-  String get ipQualitySources => '各来源';
+  String get ipQualitySources => '来源';
 
   @override
   String get ipQualityFailed => '类型查询失败';
@@ -3292,7 +3292,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get udpTimeout => 'UDP 超时';
 
   @override
-  String get udpTimeoutDesc => 'UDP 超时以秒为单位，仅在 gvisor、system 和 mixed 栈生效。';
+  String get udpTimeoutDesc => 'UDP 超时以秒为单位。';
 
   @override
   String get dnsHijackDesc => '未添加时劫持所有发往 53 端口的 DNS 请求（any:53）。';
@@ -5051,99 +5051,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mergeConfig => '配置合并';
-
-  @override
-  String get localNetworkDeniedTip => '本地网络权限被拒绝：已改用 gvisor 栈，局域网无法访问。';
-
-  @override
-  String get geodataLoader => 'Geo低内存模式';
-
-  @override
-  String get ruleSetMixedTip => '规则集同时包含域名和 IP 段，无法判断类型';
-
-  @override
-  String get stackMode => '栈模式';
-
-  @override
-  String get memoryCoreHeapInuse => '堆内存使用中';
-
-  @override
-  String get memoryCoreHeapIdle => '堆内存空闲';
-
-  @override
-  String get memoryCoreStack => '协程栈';
-
-  @override
-  String get memoryCoreRuntime => '运行时开销';
-
-  @override
-  String get memoryAppResident => '常驻内存';
-
-  @override
-  String get memoryAppShared => '应用及共享';
-
-  @override
-  String get memoryEstimateSharedDesc =>
-      '内核与应用运行在同一进程，内核部分按运行时统计估算，其余计入应用及共享内存。';
-
-  @override
-  String get sourceIp => '源IP';
-
-  @override
-  String get restartCoreTip => '您确定要重启核心吗？';
-
-  @override
-  String get forceRestartCoreTip => '您确定要强制重启核心吗？';
-
-  @override
-  String get ipQualityLevel => '等级';
-
-  @override
-  String get ipFlags => '命中标记';
-
-  @override
-  String get ipQualitySource => '采用来源';
-
-  @override
-  String get congestionControllerDesc => 'TCP 拥塞控制仅在 mips 栈生效。';
-
-  @override
-  String get allowedIps => '允许的 IP';
-
-  @override
-  String get ipQualityShort => '质量';
-
-  @override
-  String get totalDownload => '下载总量';
-
-  @override
-  String get totalUpload => '上传总量';
-
-  @override
-  String get editDashboard => '编辑仪表盘';
-
-  @override
-  String customImportDroppedSubRules(num count, Object label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '自定义配置不支持子规则，已丢弃 $label 条 SUB-RULE 规则',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get mitmSkipHttpRulePolicy =>
-      'URL-REGEX 和 USER-AGENT 规则只能用 REJECT 类策略';
-
-  @override
-  String get mitmSkipConditional => '不支持条件重写';
-
-  @override
-  String get mitmSkipNotDownloaded => '其文件尚未下载';
-
-  @override
-  String get batchLineInputTip => '每行一项';
 
   @override
   String get refresh => '刷新';

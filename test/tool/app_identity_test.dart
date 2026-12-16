@@ -64,14 +64,11 @@ void main() {
     expect(installer['app_name'], appName);
     expect(installer['display_name'], appName);
     expect(installer['executable_name'], '$binary.exe');
-    expect(installer['app_id'], '728B3532-C74B-4870-9068-BE70FE12A3E6');
+    expect(installer['app_id'], '6D3E8A41-9F27-4C6B-8D15-3A7C2E5B0F94');
     expect(installer['install_dir_name'], isNull);
     expect(
       _read('windows/packaging/exe/inno_setup.iss'),
-      contains(
-        r'{userappdata}\com.totclash\'
-        '$productDirectory',
-      ),
+      contains(r'{userappdata}\com\totclash\app'),
     );
   });
 

@@ -530,7 +530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get desc =>
-      'A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.';
+      'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.';
 
   @override
   String get startVpn => 'Starting VPN…';
@@ -1188,7 +1188,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ruleSetEmptyTip => 'The rule set has no usable entries';
 
   @override
-  String get ruleSetInvalidTip => 'This mrs file cannot be read';
+  String get ruleSetInvalidTip => 'This file cannot be read as a rule set';
 
   @override
   String get subscriptionInfo => 'Subscription info';
@@ -1375,7 +1375,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerSoftwareContent =>
-      'The Software is an open-source network proxy client built on the Clash.Meta (mihomo) core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.';
+      'The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.';
 
   @override
   String get disclaimerNoServiceStatement =>
@@ -1428,7 +1428,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerLicenseContent =>
-      'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Clash.Meta core, follow their own licenses. The original authors are not responsible for any problem arising from versions modified or distributed by others.';
+      'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Concord core, follow their own licenses. The original authors are not responsible for any problem arising from versions modified or distributed by others.';
 
   @override
   String get disclaimerChangesTitle => 'Changes to this statement';
@@ -1792,11 +1792,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Estimated from process resident memory; it may differ from what the system reports.';
 
   @override
-  String get memoryReleased => 'Memory released';
+  String get memoryReleased => 'Memory release requested';
 
   @override
   String memoryReleasedSize(Object size) {
-    return 'Released $size';
+    return 'Observed memory decrease of $size';
   }
 
   @override
@@ -2536,7 +2536,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tunAuthorizationFailed =>
-      'TUN could not be authorized, so it was turned off.';
+      'TUN could not be authorized, so it is not used in this run.';
 
   @override
   String get sudoPasswordTitle => 'Enter your password for sudo';
@@ -3452,8 +3452,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get udpTimeout => 'UDP timeout';
 
   @override
-  String get udpTimeoutDesc =>
-      'The UDP timeout is in seconds and works only with the gvisor, system and mixed stacks.';
+  String get udpTimeoutDesc => 'The UDP timeout is in seconds.';
 
   @override
   String get dnsHijackDesc =>
@@ -5340,106 +5339,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mergeConfig => 'Merge';
-
-  @override
-  String get localNetworkDeniedTip =>
-      'Local network permission denied: using the gvisor stack, LAN is unreachable.';
-
-  @override
-  String get geodataLoader => 'Geo low-memory mode';
-
-  @override
-  String get ruleSetMixedTip =>
-      'The rule set mixes domains and IP ranges, so its type cannot be told';
-
-  @override
-  String get stackMode => 'Stack mode';
-
-  @override
-  String get memoryCoreHeapInuse => 'Heap in use';
-
-  @override
-  String get memoryCoreHeapIdle => 'Heap idle';
-
-  @override
-  String get memoryCoreStack => 'Goroutine stacks';
-
-  @override
-  String get memoryCoreRuntime => 'Runtime overhead';
-
-  @override
-  String get memoryAppResident => 'Resident memory';
-
-  @override
-  String get memoryAppShared => 'App & shared';
-
-  @override
-  String get memoryEstimateSharedDesc =>
-      'The Core runs inside the app process. Its share is estimated from runtime stats, and the rest counts as app and shared memory.';
-
-  @override
-  String get sourceIp => 'Source IP';
-
-  @override
-  String get restartCoreTip => 'Are you sure you want to restart the core?';
-
-  @override
-  String get forceRestartCoreTip =>
-      'Are you sure you want to force restart the core?';
-
-  @override
-  String get ipQualityLevel => 'Level';
-
-  @override
-  String get ipFlags => 'Flags';
-
-  @override
-  String get ipQualitySource => 'Answered by';
-
-  @override
-  String get congestionControllerDesc =>
-      'TCP congestion control works only with the mips stack.';
-
-  @override
-  String get allowedIps => 'Allowed IPs';
-
-  @override
-  String get ipQualityShort => 'Quality';
-
-  @override
-  String get totalDownload => 'Downloaded';
-
-  @override
-  String get totalUpload => 'Uploaded';
-
-  @override
-  String get editDashboard => 'Edit dashboard';
-
-  @override
-  String customImportDroppedSubRules(num count, Object label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$label SUB-RULE rules were dropped, since custom profiles do not support sub-rules',
-      one:
-          '1 SUB-RULE rule was dropped, since custom profiles do not support sub-rules',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get mitmSkipHttpRulePolicy =>
-      'URL-REGEX and USER-AGENT rules only take a REJECT policy';
-
-  @override
-  String get mitmSkipConditional => 'Conditional rewrites are not supported';
-
-  @override
-  String get mitmSkipNotDownloaded => 'Its file has not been downloaded';
-
-  @override
-  String get batchLineInputTip => 'One item per line';
 
   @override
   String get refresh => 'Refresh';

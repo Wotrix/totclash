@@ -264,7 +264,7 @@ void main() {
     await tester.pump();
 
     expect(find.byType(AboutView), findsOneWidget);
-    expect(find.text('Telegram'), findsOneWidget);
+    expect(find.text('基于 FlClash'), findsOneWidget);
     final neutralPlate = find.ancestor(
       of: find.byGlyph(AppGlyphs.code),
       matching: find.byWidgetPredicate(

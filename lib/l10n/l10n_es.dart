@@ -537,7 +537,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get desc =>
-      'Un cliente proxy multiplataforma basado en ClashMeta, sencillo de usar, de código abierto y sin anuncios.';
+      'Un cliente proxy multiplataforma basado en el núcleo Concord, sencillo de usar, de código abierto y sin anuncios.';
 
   @override
   String get startVpn => 'Iniciando VPN…';
@@ -1201,7 +1201,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'El conjunto de reglas no tiene entradas utilizables';
 
   @override
-  String get ruleSetInvalidTip => 'No se puede leer este archivo mrs';
+  String get ruleSetInvalidTip =>
+      'Este archivo no se puede leer como conjunto de reglas';
 
   @override
   String get subscriptionInfo => 'Información de la suscripción';
@@ -1389,7 +1390,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get disclaimerSoftwareContent =>
-      'El Software es un cliente proxy de red de código abierto basado en el núcleo Clash.Meta (mihomo). Solo ofrece herramientas locales como la gestión de configuración, el enrutamiento basado en reglas y el reenvío de tráfico.';
+      'El Software es un cliente proxy de red de código abierto basado en el núcleo Concord. Solo ofrece herramientas locales como la gestión de configuración, el enrutamiento basado en reglas y el reenvío de tráfico.';
 
   @override
   String get disclaimerNoServiceStatement =>
@@ -1442,7 +1443,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get disclaimerLicenseContent =>
-      'El Software es de código abierto bajo la licencia GPL-3.0. Según esa licencia puedes ejecutarlo, estudiarlo, modificarlo y distribuirlo; al distribuir el Software o una versión modificada, debes proporcionar también su código fuente bajo GPL-3.0 y conservar los avisos de derechos de autor originales.\n\nLos componentes de terceros del Software, incluido el núcleo Clash.Meta, siguen sus propias licencias. Los autores originales no son responsables de los problemas de las versiones modificadas o distribuidas por otros.';
+      'El Software es de código abierto bajo la licencia GPL-3.0. Según esa licencia puedes ejecutarlo, estudiarlo, modificarlo y distribuirlo; al distribuir el Software o una versión modificada, debes proporcionar también su código fuente bajo GPL-3.0 y conservar los avisos de derechos de autor originales.\n\nLos componentes de terceros del Software, incluido el núcleo Concord, siguen sus propias licencias. Los autores originales no son responsables de los problemas de las versiones modificadas o distribuidas por otros.';
 
   @override
   String get disclaimerChangesTitle => 'Cambios en esta declaración';
@@ -1620,7 +1621,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get memoryInfo => 'Información de memoria';
+  String get memoryInfo => 'Memoria';
 
   @override
   String get total => 'Total';
@@ -1809,11 +1810,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Estimado a partir de la memoria residente del proceso; puede diferir de lo que indica el sistema.';
 
   @override
-  String get memoryReleased => 'Memoria liberada';
+  String get memoryReleased => 'Se solicitó liberar memoria';
 
   @override
   String memoryReleasedSize(Object size) {
-    return 'Liberado: $size';
+    return 'Se observó una disminución de $size';
   }
 
   @override
@@ -2560,7 +2561,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tunAuthorizationFailed =>
-      'No se pudo autorizar TUN, por lo que se desactivó.';
+      'No se pudo autorizar TUN, así que no se usa en esta ejecución.';
 
   @override
   String get sudoPasswordTitle => 'Introduce tu contraseña para sudo';
@@ -3490,8 +3491,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get udpTimeout => 'Tiempo de espera UDP';
 
   @override
-  String get udpTimeoutDesc =>
-      'El tiempo de espera UDP se indica en segundos y solo funciona con las pilas gvisor, system y mixed.';
+  String get udpTimeoutDesc => 'El tiempo de espera UDP se indica en segundos.';
 
   @override
   String get dnsHijackDesc =>
@@ -5395,107 +5395,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mergeConfig => 'Fusión';
-
-  @override
-  String get localNetworkDeniedTip =>
-      'Permiso de red local denegado: con la pila gvisor, la LAN no es accesible.';
-
-  @override
-  String get geodataLoader => 'Modo geo de poca memoria';
-
-  @override
-  String get ruleSetMixedTip =>
-      'El conjunto de reglas mezcla dominios y rangos de IP, por lo que no se puede determinar su tipo';
-
-  @override
-  String get stackMode => 'Modo de pila';
-
-  @override
-  String get memoryCoreHeapInuse => 'Heap en uso';
-
-  @override
-  String get memoryCoreHeapIdle => 'Heap inactivo';
-
-  @override
-  String get memoryCoreStack => 'Pilas de goroutines';
-
-  @override
-  String get memoryCoreRuntime => 'Sobrecarga del runtime';
-
-  @override
-  String get memoryAppResident => 'Memoria residente';
-
-  @override
-  String get memoryAppShared => 'App y compartida';
-
-  @override
-  String get memoryEstimateSharedDesc =>
-      'El núcleo se ejecuta dentro del proceso de la app. Su parte se estima a partir de las estadísticas del runtime, y el resto cuenta como memoria de la app y compartida.';
-
-  @override
-  String get sourceIp => 'IP de origen';
-
-  @override
-  String get restartCoreTip => '¿Seguro que quieres reiniciar el núcleo?';
-
-  @override
-  String get forceRestartCoreTip =>
-      '¿Seguro que quieres forzar el reinicio del núcleo?';
-
-  @override
-  String get ipQualityLevel => 'Nivel';
-
-  @override
-  String get ipFlags => 'Indicadores';
-
-  @override
-  String get ipQualitySource => 'Respondido por';
-
-  @override
-  String get congestionControllerDesc =>
-      'El control de congestión TCP solo funciona con la pila mips.';
-
-  @override
-  String get allowedIps => 'IP permitidas';
-
-  @override
-  String get ipQualityShort => 'Calidad';
-
-  @override
-  String get totalDownload => 'Descargado';
-
-  @override
-  String get totalUpload => 'Subido';
-
-  @override
-  String get editDashboard => 'Editar panel';
-
-  @override
-  String customImportDroppedSubRules(num count, Object label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Se descartaron $label reglas SUB-RULE, porque los perfiles personalizados no admiten subreglas',
-      one:
-          'Se descartó 1 regla SUB-RULE, porque los perfiles personalizados no admiten subreglas',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get mitmSkipHttpRulePolicy =>
-      'Las reglas URL-REGEX y USER-AGENT solo admiten una política REJECT';
-
-  @override
-  String get mitmSkipConditional =>
-      'Las reescrituras condicionales no son compatibles';
-
-  @override
-  String get mitmSkipNotDownloaded => 'Su archivo aún no se ha descargado';
-
-  @override
-  String get batchLineInputTip => 'Un elemento por línea';
 
   @override
   String get refresh => 'Actualizar';

@@ -515,7 +515,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get desc =>
-      'ClashMeta 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.';
+      'Concord 코어 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.';
 
   @override
   String get startVpn => 'VPN 시작 중…';
@@ -1158,7 +1158,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ruleSetEmptyTip => '규칙 세트에 사용할 수 있는 항목이 없습니다';
 
   @override
-  String get ruleSetInvalidTip => '이 mrs 파일을 읽을 수 없습니다';
+  String get ruleSetInvalidTip => '이 파일은 규칙 세트로 읽을 수 없습니다';
 
   @override
   String get subscriptionInfo => '구독 정보';
@@ -1340,7 +1340,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerSoftwareContent =>
-      '본 소프트웨어는 Clash.Meta(mihomo) 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.';
+      '본 소프트웨어는 Concord 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.';
 
   @override
   String get disclaimerNoServiceStatement =>
@@ -1393,7 +1393,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerLicenseContent =>
-      '본 소프트웨어는 GPL-3.0 라이선스로 공개된 오픈 소스입니다. 이 라이선스에 따라 실행, 연구, 수정, 배포할 수 있으며, 본 소프트웨어나 그 수정본을 배포할 때는 마찬가지로 GPL-3.0으로 소스 코드를 제공하고 원래의 저작권 고지를 유지해야 합니다.\n\n본 소프트웨어에 포함된 서드파티 구성 요소(Clash.Meta 코어 포함)는 각자의 라이선스를 따릅니다. 다른 사람이 수정하거나 배포한 버전에서 생긴 문제에 대해 원저작자는 책임지지 않습니다.';
+      '본 소프트웨어는 GPL-3.0 라이선스로 공개된 오픈 소스입니다. 이 라이선스에 따라 실행, 연구, 수정, 배포할 수 있으며, 본 소프트웨어나 그 수정본을 배포할 때는 마찬가지로 GPL-3.0으로 소스 코드를 제공하고 원래의 저작권 고지를 유지해야 합니다.\n\n본 소프트웨어에 포함된 서드파티 구성 요소(Concord 코어 포함)는 각자의 라이선스를 따릅니다. 다른 사람이 수정하거나 배포한 버전에서 생긴 문제에 대해 원저작자는 책임지지 않습니다.';
 
   @override
   String get disclaimerChangesTitle => '본 문서의 변경';
@@ -1753,11 +1753,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '프로세스 상주 메모리로 추정한 값이며 시스템에 표시되는 값과 다를 수 있습니다.';
 
   @override
-  String get memoryReleased => '메모리를 해제했습니다';
+  String get memoryReleased => '메모리 해제를 요청했습니다';
 
   @override
   String memoryReleasedSize(Object size) {
-    return '$size 해제됨';
+    return '관측된 메모리 감소량은 $size입니다';
   }
 
   @override
@@ -2483,7 +2483,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Helper가 복사되는 폴더(Program Files의 TotClashHelperService)를 다른 계정에서 수정할 수 있어 헬퍼 서비스를 등록할 수 없습니다. 해당 폴더의 권한을 확인한 뒤 다시 시도하세요.';
 
   @override
-  String get tunAuthorizationFailed => 'TUN 권한을 얻지 못해 끄기로 되돌렸습니다.';
+  String get tunAuthorizationFailed => 'TUN 권한을 받지 못해 이번 실행에서는 TUN을 사용하지 않습니다.';
 
   @override
   String get sudoPasswordTitle => 'sudo 비밀번호를 입력하세요';
@@ -3373,8 +3373,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get udpTimeout => 'UDP 시간 제한';
 
   @override
-  String get udpTimeoutDesc =>
-      'UDP 시간 제한은 초 단위이며 gvisor, system, mixed 스택에서만 작동합니다.';
+  String get udpTimeoutDesc => 'UDP 시간 제한은 초 단위입니다.';
 
   @override
   String get dnsHijackDesc => '추가하지 않으면 53번 포트로 가는 모든 DNS 쿼리를 하이재킹합니다(any:53).';
@@ -5184,100 +5183,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mergeConfig => '병합';
-
-  @override
-  String get localNetworkDeniedTip =>
-      '로컬 네트워크 권한이 거부되었습니다. gvisor 스택을 사용하므로 LAN에 연결할 수 없습니다.';
-
-  @override
-  String get geodataLoader => 'Geo 저메모리 모드';
-
-  @override
-  String get ruleSetMixedTip => '규칙 세트에 도메인과 IP 범위가 섞여 있어 유형을 판별할 수 없습니다';
-
-  @override
-  String get stackMode => '스택 모드';
-
-  @override
-  String get memoryCoreHeapInuse => '사용 중인 힙';
-
-  @override
-  String get memoryCoreHeapIdle => '유휴 힙';
-
-  @override
-  String get memoryCoreStack => '고루틴 스택';
-
-  @override
-  String get memoryCoreRuntime => '런타임 오버헤드';
-
-  @override
-  String get memoryAppResident => '상주 메모리';
-
-  @override
-  String get memoryAppShared => '앱 및 공유';
-
-  @override
-  String get memoryEstimateSharedDesc =>
-      '코어는 앱 프로세스 안에서 실행됩니다. 코어의 점유량은 런타임 통계로 추정하며, 나머지는 앱 및 공유 메모리로 집계합니다.';
-
-  @override
-  String get sourceIp => '출발지 IP';
-
-  @override
-  String get restartCoreTip => '코어를 다시 시작하시겠습니까?';
-
-  @override
-  String get forceRestartCoreTip => '코어를 강제로 다시 시작하시겠습니까?';
-
-  @override
-  String get ipQualityLevel => '등급';
-
-  @override
-  String get ipFlags => '플래그';
-
-  @override
-  String get ipQualitySource => '응답 출처';
-
-  @override
-  String get congestionControllerDesc => 'TCP 혼잡 제어는 mips 스택에서만 작동합니다.';
-
-  @override
-  String get allowedIps => '허용 IP';
-
-  @override
-  String get ipQualityShort => '품질';
-
-  @override
-  String get totalDownload => '다운로드량';
-
-  @override
-  String get totalUpload => '업로드량';
-
-  @override
-  String get editDashboard => '대시보드 편집';
-
-  @override
-  String customImportDroppedSubRules(num count, Object label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '사용자 지정 프로필은 하위 규칙을 지원하지 않아 SUB-RULE 규칙 $label개를 제외했습니다',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get mitmSkipHttpRulePolicy =>
-      'URL-REGEX 및 USER-AGENT 규칙은 REJECT 계열 정책만 사용할 수 있습니다';
-
-  @override
-  String get mitmSkipConditional => '조건부 재작성은 지원되지 않습니다';
-
-  @override
-  String get mitmSkipNotDownloaded => '파일이 아직 다운로드되지 않았습니다';
-
-  @override
-  String get batchLineInputTip => '한 줄에 한 항목';
 
   @override
   String get refresh => '새로고침';

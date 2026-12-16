@@ -42,6 +42,7 @@ void main() {
       'captured, and after profiles otherwise', () {
     expect(labelsFor(NavigationItemMode.desktop), [
       PageLabel.dashboard,
+      PageLabel.networkAcceleration,
       PageLabel.proxies,
       PageLabel.profiles,
       PageLabel.requests,
@@ -52,6 +53,7 @@ void main() {
     expect(labelsFor(NavigationItemMode.desktop, capturing: true), [
       PageLabel.dashboard,
       PageLabel.requests,
+      PageLabel.networkAcceleration,
       PageLabel.proxies,
       PageLabel.profiles,
       PageLabel.logs,
@@ -89,6 +91,7 @@ void main() {
       'is captured', () {
     expect(labelsFor(NavigationItemMode.mobile), [
       PageLabel.dashboard,
+      PageLabel.networkAcceleration,
       PageLabel.proxies,
       PageLabel.profiles,
       PageLabel.tools,
@@ -101,6 +104,7 @@ void main() {
     expect(labelsFor(NavigationItemMode.mobile, capturing: true), [
       PageLabel.dashboard,
       PageLabel.requests,
+      PageLabel.networkAcceleration,
       PageLabel.proxies,
       PageLabel.profiles,
       PageLabel.tools,

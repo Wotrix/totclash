@@ -15,7 +15,6 @@ import 'package:tot_clash/common/release_version.dart';
 import 'package:tot_clash/common/string.dart';
 import 'package:tot_clash/enum/enum.dart';
 import 'package:tot_clash/plugins/app.dart';
-import 'package:tot_clash/state.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' show join;
 
@@ -85,7 +84,7 @@ class Request {
     if (chosen != null && chosen.trim().isNotEmpty) {
       return chosen;
     }
-    return globalState.ua;
+    return null;
   }
 
   Future<Response<T>> _fetch<T>(
