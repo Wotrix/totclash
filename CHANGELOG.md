@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0 (2026-12-16)
+
+**Features**
+
+- Rebuilt on upstream v0.9.6: Concord core, usage page and refreshed UI (6e80c83)
+
+**Bug Fixes**
+
+- Network acceleration now takes effect: rules from the merge file reach the core and the target group is chosen from the profile (fd26de4)
+
 <!-- changelog:frozen -->
 <!-- Entries below predate the structured pipeline. Their wording is kept as written; only the heading and list style were normalized. -->
 

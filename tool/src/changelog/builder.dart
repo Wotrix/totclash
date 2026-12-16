@@ -44,6 +44,20 @@ class ChangelogBuildResult {
   final Map<String, Set<String>> commitIdsByTag;
 }
 
+/// The tag whose history predates the structured changelog. A fork that does
+/// not carry upstream's history lacks that tag; the newest release tag below
+/// it plays the same role, and with none the whole history counts.
+String? resolveBoundaryTag(Git git, String boundary) {
+  if (git.tagExists(boundary)) return boundary;
+  final limit = VersionTag.tryParse(boundary);
+  if (limit == null) return null;
+  final below = git
+      .versionTags()
+      .where((tag) => tag.compareTo(limit) < 0)
+      .toList();
+  return below.isEmpty ? null : below.first.name;
+}
+
 class ChangelogBuilder {
   ChangelogBuilder(this.git, {this.boundary = frozenBoundaryTag});
 
@@ -57,7 +71,10 @@ class ChangelogBuilder {
       for (final version in recorded?.versions ?? const <ChangelogVersion>[])
         if (!version.prerelease) version.tag: version,
     };
-    final boundaryTag = VersionTag.tryParse(boundary);
+    final boundaryName = resolveBoundaryTag(git, boundary);
+    final boundaryTag = boundaryName == null
+        ? null
+        : VersionTag.tryParse(boundaryName);
     final stable = git
         .stableTags()
         .where((tag) => boundaryTag == null || tag.compareTo(boundaryTag) > 0)
@@ -68,7 +85,7 @@ class ChangelogBuilder {
 
     if (pending != null && !git.tagExists(pending.tag)) {
       final commits = git.commits(
-        from: stable.isEmpty ? boundaryTag?.name : stable.first.name,
+        from: stable.isEmpty ? boundaryName : stable.first.name,
         to: 'HEAD',
       );
       commitIdsByTag[pending.tag] = _idsOf(commits);
@@ -87,7 +104,7 @@ class ChangelogBuilder {
       final tag = stable[index];
       final previous = index + 1 < stable.length
           ? stable[index + 1].name
-          : boundaryTag?.name;
+          : boundaryName;
       final commits = git.commits(from: previous, to: tag.name);
       commitIdsByTag[tag.name] = _idsOf(commits);
       final existing = kept[tag.name];

@@ -1,4 +1,45 @@
 {
   "schemaVersion": 2,
-  "versions": []
+  "versions": [
+    {
+      "version": "0.2.0",
+      "tag": "v0.2.0",
+      "date": "2026-12-16",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "6e80c83",
+              "text": "Rebuilt on upstream v0.9.6: Concord core, usage page and refreshed UI",
+              "merges": [
+                "f644edc"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "fd26de4",
+              "text": "Network acceleration now takes effect: rules from the merge file reach the core and the target group is chosen from the profile",
+              "merges": [
+                "87d5c44",
+                "2193393",
+                "9025e5d"
+              ]
+            }
+          ]
+        }
+      ],
+      "omit": [
+        "043d40e",
+        "c7d322b",
+        "e58a336",
+        "5255216"
+      ]
+    }
+  ]
 }
