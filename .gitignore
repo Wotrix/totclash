@@ -82,6 +82,4 @@ devtools_options.yaml
 /coverage/lcov.info
 
 # build artifacts
-artifacts/*.zip
-
-artifacts/*.apk
+artifacts/
